@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Engagement Package</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:30px;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#fde2e4,#fff1c1);
+}
+
+h1{
+    text-align:center;
+    font-size:38px;
+    color:#8e044e;
+    margin-bottom:35px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.service-card{
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s;
+    display:flex;
+    flex-direction:column;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 40px rgba(0,0,0,0.25);
+}
+
+.service-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.service-card h3{
+    margin:15px 15px 6px;
+    font-size:20px;
+    color:#222;
+}
+
+.price{
+    margin:0 15px 12px;
+    font-weight:600;
+    color:#e53935;
+}
+.service-card button{
+    margin: auto 15px 20px;
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+
+
+button{
+    border:none;
+    background:#ff5f5f;
+    color:#fff;
+    padding:10px 22px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#ff3d3d;
+}
+
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#333;
+    color:#fff;
+    padding:10px 20px;
+    border-radius:6px;
+    text-decoration:none;
+}
+
+.footer-btn{
+    text-align:center;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="packages.html" class="back-btn">⬅ Back</a>
+
+<h1>💍 Engagement Ceremony Services</h1>
+
+<div class="container">
+
+<!-- 1 -->
+<div class="service-card">
+<img src="photos/ee1.jpg">
+<h3>Venue Decoration & Florals</h3>
+<div class="price">₹10,000 - ₹50,000</div>
+<button onclick="toggleSelect('Venue Decoration & Florals',10000,this)">Select</button>
+</div>
+
+<!-- 2 -->
+<div class="service-card">
+<img src="photos/ee2.jpg">
+<h3>Ring Ceremony Stage Setup</h3>
+<div class="price">₹12,000 - ₹40,000</div>
+<button onclick="toggleSelect('Ring Ceremony Stage Setup',12000,this)">Select</button>
+</div>
+
+<!-- 3 -->
+<div class="service-card">
+<img src="photos/ee3.jpg">
+<h3>Couple Entry Concept</h3>
+<div class="price">₹6,000 - ₹20,000</div>
+<button onclick="toggleSelect('Couple Entry Concept',6000,this)">Select</button>
+</div>
+
+<!-- 4 -->
+<div class="service-card">
+<img src="photos/ee4.jpg">
+<h3>Photography & Videography</h3>
+<div class="price">₹15,000 - ₹60,000</div>
+<button onclick="toggleSelect('Photography & Videography',15000,this)">Select</button>
+</div>
+
+<!-- 5 -->
+<div class="service-card">
+<img src="photos/ee5.jpg">
+<h3>Theme-Based Decoration</h3>
+<div class="price">₹8,000 - ₹30,000</div>
+<button onclick="toggleSelect('Theme-Based Decoration',8000,this)">Select</button>
+</div>
+
+<!-- 6 -->
+<div class="service-card">
+<img src="photos/ee6.jpg">
+<h3>Entertainment & Live Music</h3>
+<div class="price">₹7,000 - ₹25,000</div>
+<button onclick="toggleSelect('Entertainment & Live Music',7000,this)">Select</button>
+</div>
+
+<!-- 7 -->
+<div class="service-card">
+<img src="photos/ee7.jpg">
+<h3>Cake & Dessert Counter</h3>
+<div class="price">₹4,000 - ₹15,000</div>
+<button onclick="toggleSelect('Cake & Dessert Counter',4000,this)">Select</button>
+</div>
+
+<!-- 8 -->
+<div class="service-card">
+<img src="photos/ee8.jpg">
+<h3>Guest Welcome & Entry Décor</h3>
+<div class="price">₹3,000 - ₹12,000</div>
+<button onclick="toggleSelect('Guest Welcome & Entry Décor',3000,this)">Select</button>
+</div>
+
+<!-- 9 -->
+<div class="service-card">
+<img src="photos/ee9.jpg">
+<h3>Lighting & Special Effects</h3>
+<div class="price">₹6,000 - ₹22,000</div>
+<button onclick="toggleSelect('Lighting & Special Effects',6000,this)">Select</button>
+</div>
+
+<!-- 10 -->
+<div class="service-card">
+<img src="photos/ee10.jpg">
+<h3>Complete Event Coordination</h3>
+<div class="price">₹10,000 - ₹30,000</div>
+<button onclick="toggleSelect('Complete Event Coordination',10000,this)">Select</button>
+</div>
+
+</div>
+
+<div class="footer-btn">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+
+<script>
+let selectedServices=[];
+let totalAmount=0;
+
+function toggleSelect(name,price,btn){
+    price=parseInt(price);
+    if(btn.classList.contains("selected")){
+        btn.classList.remove("selected");
+        btn.innerText="Select";
+        btn.style.background="#ff5f5f";
+        selectedServices=selectedServices.filter(s=>s.name!==name);
+        totalAmount-=price;
+    }else{
+        btn.classList.add("selected");
+        btn.innerText="Selected";
+        btn.style.background="green";
+        selectedServices.push({name:name,price:price});
+        totalAmount+=price;
+    }
+}
+
+function proceedToForm(){
+    localStorage.setItem("selectedServices",JSON.stringify(selectedServices));
+    localStorage.setItem("totalAmount",totalAmount);
+    localStorage.setItem("eventName","Engagement Ceremony");
+    window.location.href="client.html";
+}
+</script>
+
+</body>
+</html>

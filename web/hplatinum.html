@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Platinum Haldi Package</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#fff8e1,#ffd54f);
+    margin:0;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    font-size:38px;
+    color:#bf360c;
+    margin-bottom:35px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+
+.service-card{
+    width:300px;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.18);
+    overflow:hidden;
+    text-align:center;
+    transition:0.4s;
+}
+
+.service-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 25px 45px rgba(0,0,0,0.3);
+}
+
+.service-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.service-card h3{
+    margin:12px 0 5px;
+    font-size:20px;
+}
+
+.price{
+    font-size:18px;
+    font-weight:700;
+    color:#d84315;
+    margin-bottom:10px;
+}
+
+button{
+    margin-bottom:15px;
+    padding:10px 22px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    background:#f57c00;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#e65100;
+}
+
+.selected{
+    background:green !important;
+}
+
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#444;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+.proceed-box{
+    text-align:center;
+    margin:45px 0;
+}
+</style>
+</head>
+
+<body>
+
+<a href="haldi.html" class="back-btn">⬅ Back</a>
+
+<h1>🌼 Platinum Haldi Package Services</h1>
+
+<div class="container">
+
+<div class="service-card">
+<img src="photos/h1.jpg">
+<h3>Luxury Haldi Theme Décor</h3>
+<div class="price">₹35,000</div>
+<button onclick="toggleSelect('Luxury Haldi Theme Décor',35000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h2.jpg">
+<h3>Premium Floral Backdrop</h3>
+<div class="price">₹45,000</div>
+<button onclick="toggleSelect('Premium Floral Backdrop',45000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h3.jpg">
+<h3>Designer Bride & Groom Seating</h3>
+<div class="price">₹20,000</div>
+<button onclick="toggleSelect('Designer Bride & Groom Seating',20000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h4.jpg">
+<h3>Exclusive Fresh Flower Jewelry</h3>
+<div class="price">₹18,000</div>
+<button onclick="toggleSelect('Exclusive Flower Jewelry',18000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h5.jpg">
+<h3>Premium Ritual Setup & Props</h3>
+<div class="price">₹12,000</div>
+<button onclick="toggleSelect('Premium Ritual Setup',12000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h6.jpg">
+<h3>Live Dhol & DJ Setup</h3>
+<div class="price">₹30,000</div>
+<button onclick="toggleSelect('Live Dhol & DJ Setup',30000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h7.jpg">
+<h3>Cinematic Photography & Videography</h3>
+<div class="price">₹55,000</div>
+<button onclick="toggleSelect('Cinematic Photography',55000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h8.jpg">
+<h3>Grand Flower Shower Entry</h3>
+<div class="price">₹22,000</div>
+<button onclick="toggleSelect('Grand Flower Shower Entry',22000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h9.jpg">
+<h3>Premium Guest Lounge Setup</h3>
+<div class="price">₹28,000</div>
+<button onclick="toggleSelect('Premium Guest Lounge Setup',28000,this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/h10.jpg">
+<h3>Luxury Catering & Mocktail Bar</h3>
+<div class="price">₹50,000</div>
+<button onclick="toggleSelect('Luxury Catering',50000,this)">Select</button>
+</div>
+
+</div>
+
+<div class="proceed-box">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+
+<script>
+let selectedServices=[];
+let totalAmount=0;
+
+function toggleSelect(name,price,btn){
+    if(btn.classList.contains("selected")){
+        btn.classList.remove("selected");
+        btn.innerText="Select";
+        selectedServices=selectedServices.filter(s=>s.name!==name);
+        totalAmount-=price;
+    }else{
+        btn.classList.add("selected");
+        btn.innerText="Selected";
+        selectedServices.push({name:name,price:price});
+        totalAmount+=price;
+    }
+}
+
+
+function proceedToForm() {
+    localStorage.setItem("selectedServices", JSON.stringify(selectedServices));
+    localStorage.setItem("totalAmount", totalAmount);
+
+    // IMPORTANT FIX
+    localStorage.setItem("selectedEventType", "Haldi");
+
+    window.location.href = "client.html";
+}
+</script>
+
+</body>
+</html>

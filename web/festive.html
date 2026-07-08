@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festive Decor – Lavender Planners</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff3e0;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: relative;
+      height: 65vh;
+      overflow: hidden;
+    }
+
+    /* Hero slideshow (replaces a background video for better performance) */
+    .hero-slideshow { position: absolute; inset: 0; }
+    .hero-slideshow img { width: 100%; height: 100%; object-fit: cover; position: absolute; opacity: 0; transition: opacity 1s ease; }
+    .hero-slideshow img.active { opacity: 1; filter: brightness(70%); }
+
+    header .content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      animation: fadeIn 1.6s ease-in-out;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 64px;
+      margin: 0;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.45);
+    }
+
+    header p {
+      font-size: 20px;
+      margin-top: 8px;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+
+    @keyframes fadeIn { from {opacity: 0; transform: translate(-50%, -40%);} to {opacity: 1; transform: translate(-50%, -50%);} }
+
+    .section-title { text-align: center; font-size: 34px; font-weight: 700; margin-top: 32px; color: #c62828; }
+
+    .events-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; padding: 34px; }
+
+    .event-card { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform .35s ease, box-shadow .35s ease; }
+    .event-card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(0,0,0,0.14); }
+
+    /* Slideshow (used inside cards) */
+    .slideshow { position: relative; width: 100%; height: 220px; overflow: hidden; background: #f5f5f5; }
+    .slideshow img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+    .slideshow img.active { opacity: 1; }
+
+    .event-card h3 { padding: 14px 16px 6px; font-size: 22px; color: #ef6c00; }
+    .event-card p { padding: 0 16px 18px; font-size: 15px; color: #555; }
+    .event-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.back-btn {
+position: fixed;
+top: 20px;
+left: 20px;
+background: #e65100;
+color: white;
+padding: 10px 18px;
+border-radius: 8px;
+font-size: 16px;
+text-decoration: none;
+z-index: 999;
+box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+transition: 0.3s;
+}
+
+
+.back-btn:hover {
+background: #bf4a00;
+transform: scale(1.05);
+}
+
+    footer { background: #e65100; color: white; text-align: center; padding: 20px; margin-top: 28px; font-size: 15px; }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) { header h1 { font-size: 44px; } .slideshow { height: 180px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Hero slideshow (safer than autoplay video) -->
+    <div class="hero-slideshow">
+      <img src="photos/de1.jpg" class="active" alt="festive hero 1" />
+      <img src="photos/de2.jpg" alt="festive hero 2" />
+      <img src="photos/de3.jpg" alt="festive hero 3" />
+    </div>
+
+    <div class="content">
+      <h1>Festive Decor</h1>
+      <p>Celebrate every festival with magical decorations</p>
+    </div>
+  </header>
+  <a href="events.html" class="back-btn">← Back</a>
+
+  <h2 class="section-title">Our Festive Themes</h2>
+
+  <div class="events-container">
+
+    <!-- Diwali (slideshow) -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de4.jpg" class="active" alt="diwali 1" />
+        <img src="photos/de5.jpg" alt="diwali 2" />
+        <img src="photos/de6.jpg" alt="diwali 3" />
+      </div>
+      <h3>Diwali Decorations</h3>
+      <p>Golden lights, diyas, rangoli & warm festive glow.</p>
+    </div>
+
+    <!-- Christmas (image) -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de7.jpg" class="active" alt="christmas 1" />
+        <img src="photos/de8.jpg" alt="christmas 2" />
+      </div>
+      <h3>Christmas Decor</h3>
+      <p>Snowy trees, bells, fairy lights & cozy themes.</p>
+    </div>
+
+    <!-- Holi (slideshow) -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de9.jpg" class="active" alt="holi 1" />
+        <img src="photos/de10.jpg" alt="holi 2" />
+        <img src="photos/de11.jpg" alt="holi 3" />
+      </div>
+      <h3>Holi Special Decor</h3>
+      <p>Colour blast themes, floral clouds & vibrant setups.</p>
+    </div>
+
+    <!-- Ganesh Chaturthi -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de12.jpg" class="active" alt="ganesh 1" />
+        <img src="photos/de13.jpg" alt="ganesh 2" />
+      </div>
+      <h3>Ganesh Chaturthi</h3>
+      <p>Traditional mandaps, floral decor & divine vibes.</p>
+    </div>
+
+    <!-- Navratri -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de14.jpg" class="active" alt="navratri 1" />
+        <img src="photos/de15.jpg" alt="navratri 2" />
+      </div>
+      <h3>Navratri Garba Decor</h3>
+      <p>Colourful dandiya backdrops, vibrant fabrics & traditional festive lights.</p>
+    </div>
+
+    <!-- Eid -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de16.jpg" class="active" alt="eid 1" />
+        <img src="photos/de17.jpg" alt="eid 2" />
+      </div>
+      <h3>Eid Celebration Decor</h3>
+      <p>Golden lanterns, moon-themed props & elegant green-gold setups.</p>
+    </div>
+
+    <!-- New Year -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de18.jpg" class="active" alt="newyear 1" />
+        <img src="photos/de19.jpg" alt="newyear 2" />
+      </div>
+      <h3>New Year Party Decor</h3>
+      <p>Shiny backdrops, balloons, sparkles & countdown-themed setups.</p>
+    </div>
+
+    <!-- Lohri -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de20.jpg" class="active" alt="lohri 1" />
+        <img src="photos/de21.jpg" alt="lohri 2" />
+      </div>
+      <h3>Lohri Festival Decor</h3>
+      <p>Bonfire-themed arrangements, Punjabi props & festive lighting.</p>
+    </div>
+
+    <!-- Makar Sankranti -->
+    <div class="event-card">
+      <div class="slideshow">
+        <img src="photos/de22.jpg" class="active" alt="makar 1" />
+        <img src="photos/de23.jpg" alt="makar 2" />
+      </div>
+      <h3>Makar Sankranti Decor</h3>
+      <p>Kite-themed designs, sky elements & colourful festive drapes.</p>
+    </div>
+
+    
+
+  </div>
+
+  <footer>
+    © Lavender Planners — Festive Decor Creations
+  </footer>
+
+<script>
+  // Generic slideshow initializer for hero + card slideshows
+  function initSlides(containerSelector, interval = 3000) {
+    const containers = document.querySelectorAll(containerSelector);
+    containers.forEach(container => {
+      const slides = container.querySelectorAll('img');
+      if (!slides.length) return;
+      let idx = 0;
+      setInterval(() => {
+        slides.forEach((s,i) => s.classList.toggle('active', i === idx));
+        idx = (idx + 1) % slides.length;
+      }, interval);
+    });
+  }
+
+  // Start hero slideshow (slower)
+  document.addEventListener('DOMContentLoaded', () => {
+    initSlides('.hero-slideshow', 4500);
+    initSlides('.events-container .slideshow', 2600);
+  });
+</script>
+</body>
+</html>

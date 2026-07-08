@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adventure / Activity Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#e8f5e9,#fffde7);margin:0;padding:30px;}
+h1{text-align:center;font-size:38px;color:#2e7d32;margin-bottom:35px;}
+.container{display:flex;flex-wrap:wrap;gap:25px;justify-content:center;}
+.service-card{width:300px;background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.15);overflow:hidden;text-align:center;transition:.3s;}
+.service-card:hover{transform:translateY(-10px);}
+.service-card img{width:100%;height:200px;object-fit:cover;}
+.service-card h3{margin:12px 0 6px;font-size:20px;}
+.price{font-weight:600;color:#e53935;margin-bottom:10px;}
+button{background:#43a047;border:none;padding:10px 22px;border-radius:6px;color:#fff;cursor:pointer;}
+.selected{background:green!important;}
+.back-btn{position:fixed;top:20px;left:20px;background:#444;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px;}
+</style>
+</head>
+
+<body>
+<a href="packages.html" class="back-btn">⬅ Back</a>
+<h1>🧗 Adventure / Activity Birthday Services</h1>
+
+<div class="container">
+
+<div class="service-card"><img src="photos/adventure1.jpg"><h3>Outdoor Adventure Games</h3><div class="price">₹8,000 – ₹30,000</div><button onclick="toggleSelect('Outdoor Adventure Games',8000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/adventure2.jpg"><h3>Obstacle Course Setup</h3><div class="price">₹10,000 – ₹35,000</div><button onclick="toggleSelect('Obstacle Course Setup',10000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/adventure3.jpg"><h3>Treasure Hunt</h3><div class="price">₹6,000 – ₹18,000</div><button onclick="toggleSelect('Treasure Hunt',6000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/adventure4.jpg"><h3>Safety Staff & Equipment</h3><div class="price">₹5,000 – ₹15,000</div><button onclick="toggleSelect('Safety Staff & Equipment',5000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/adventure5.jpg"><h3>Action Photography</h3><div class="price">₹6,000 – ₹25,000</div><button onclick="toggleSelect('Action Photography',6000,this)">Select</button></div>
+
+</div>
+
+<script>
+let selectedServices=[],totalAmount=0;
+function toggleSelect(name,price,btn){
+price=parseInt(price);
+if(btn.classList.contains("selected")){
+btn.classList.remove("selected");btn.innerText="Select";
+selectedServices=selectedServices.filter(s=>s.name!==name);totalAmount-=price;
+}else{
+btn.classList.add("selected");btn.innerText="Selected";
+selectedServices.push({name,price});totalAmount+=price;
+}}
+function proceedToForm(){
+localStorage.setItem("eventName","Adventure Birthday");
+localStorage.setItem("selectedServices",JSON.stringify(selectedServices));
+localStorage.setItem("totalAmount",totalAmount);
+window.location.href="client.html";
+}
+</script>
+
+<div style="text-align:center;margin:40px;">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+</body>
+</html>

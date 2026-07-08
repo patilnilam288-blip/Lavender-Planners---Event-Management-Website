@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavender Bliss</title>
+
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++`++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++988888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888889999999999*
+
+        body, html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        /* ================= NAVIGATION BAR ================= */
+        header {
+    width: 100%;
+    padding: 15px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* ✅ Background image only for header */
+    background: url('photos/post5.jpg') no-repeat center center/cover;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    z-index: 999;
+}
+header {
+    position: fixed;   /* keep this */
+}
+
+   header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.6);
+    z-index: -1;
+    pointer-events: none;   /* 🔥 THIS FIXES NAV LINKS */
+}
+
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #3a3a3a;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+    font-size: 17px;              /* same visual height */
+    font-weight: 600;             /* bold but elegant */
+    letter-spacing: 0.6px;        /* stylish spacing */
+    color: #2f2f2f;
+    padding-bottom: 5px;
+    transition: all 0.3s ease;
+    position: relative;
+    text-transform: uppercase;    /* premium look */
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #9b5de5;
+        }
+        nav ul li a:hover {
+    text-shadow: 0 2px 8px rgba(155, 93, 229, 0.35);
+}
+
+
+        /* Underline animation */
+        nav ul li a::after {
+           content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    left: 0;
+    bottom: -4px;
+    background: linear-gradient(90deg, #9b5de5, #c77dff);
+    transition: width 0.35s ease;
+    border-radius: 2px;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        /* Login Button */
+        .login-btn {
+             padding: 9px 26px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+
+    background: linear-gradient(135deg, #9b5de5, #c77dff);
+    border: none;
+
+    box-shadow: 0 10px 25px rgba(155, 93, 229, 0.35);
+    transition: all 0.35s ease;
+        }
+
+        .login-btn:hover {
+             transform: translateY(-2px);
+    background: linear-gradient(135deg, #7b3fe4, #b06bff);
+    box-shadow: 0 15px 35px rgba(155, 93, 229, 0.45);
+        }
+
+        /* ================= FULLSCREEN IMAGE SLIDER ================= */
+        .image-slider {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100vw;
+            height: calc(100vh - 80px);
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 1100px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 1.5s ease-in-out, transform 7s ease;
+             filter: blur(3px);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+             filter: blur(2px);
+        }
+        nav ul li a:hover {
+    color: #9b5de5;
+}
+nav ul li a::after {
+    background: #9b5de5;
+}
+
+        .logo img {
+    height: 90px;   /* adjust as per your logo */
+    width: auto;
+    object-fit: contain;
+}
+.logo-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    color: #9b59b6;
+    margin-left: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Make logo image + text align properly */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/* ================= HERO TEXT STYLING ================= */
+.hero-text {
+    position: fixed;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    opacity: 0;
+    animation: heroFade 2s ease forwards;
+}
+
+/* Main title */
+.hero-title {
+    font-size: 60px;
+    font-weight: 700;
+    color: #ffffff;
+    
+    letter-spacing: 3px;
+    text-shadow:
+      0 0 12px rgba(183, 138, 255, 0.8),
+      0 0 30px rgba(183, 138, 255, 0.6);
+}
+
+/* Subtitle */
+.hero-subtitle {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #f3e8ff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+}
+@keyframes heroFade {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+    <header>
+       <div class="logo">
+    <img src="photos/pic9.jpg" alt="Lavender Bliss Logo">
+    <div class="logo-text">Lavender Planners</div>
+</div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="portfolio.html">Our Work</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="review.html">Reviews</a></li>
+                <li><a href="packages.html?v=2">Book Now</a></li>
+                
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <a href="login.html" class="login-btn">Login</a>
+    </header>
+
+    <!-- ================= IMAGE SLIDER ================= -->
+    <div class="image-slider">
+        <div class="slide active" style="background-image: url('photos/wall1.jpg');"></div>
+        <div class="slide" style="background-image: url('photos/wall2.jpg');"></div>
+        <div class="slide" style="background-image: url('photos/wall3.jpg');"></div>
+        <div class="slide" style="background-image: url('photos/t1.jpg');"></div>
+    </div>
+    <div class="hero-text">
+    <h1 class="hero-title"> Welcome To Lavender Planners</h1>
+    <p class="hero-subtitle">Where Elegance Meets Tradition, And Moments Become Royal.</p>
+</div>
+
+    <script>
+        /* Image Slider */
+        let slides = document.querySelectorAll(".slide");
+        let index = 0;
+
+        function nextSlide() {
+            slides[index].classList.remove("active");
+            index = (index + 1) % slides.length;
+            slides[index].classList.add("active");
+        }
+
+        setInterval(nextSlide, 4000); // change every 4 sec
+
+
+        window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if(window.scrollY > 50){
+        header.style.background = "rgba(255,255,255,0.9)";
+        header.style.backdropFilter = "blur(10px)";
+    } else {
+        header.style.background = "white";
+        header.style.backdropFilter = "none";
+    }
+});
+    </script>
+
+</body>
+</html>

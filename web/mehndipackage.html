@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mehndi Ceremony Package</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    padding:30px;
+    background:linear-gradient(135deg,#fffde7,#e8f5e9);
+}
+
+h1{
+    text-align:center;
+    font-size:38px;
+    color:#2e7d32;
+    margin-bottom:35px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+
+.service-card{
+    width:300px;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    overflow:hidden;
+    text-align:center;
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 18px 30px rgba(0,0,0,0.25);
+}
+
+.service-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.service-card h3{
+    margin:12px 0 6px;
+    font-size:20px;
+}
+
+.price{
+    font-weight:600;
+    color:#d84315;
+    font-size:17px;
+    margin-bottom:10px;
+}
+
+button{
+    background:#ff7043;
+    border:none;
+    padding:10px 22px;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+button:hover{
+    background:#f4511e;
+}
+
+.selected{
+    background:green !important;
+}
+
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    padding:10px 20px;
+    background:#444;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="packages.html" class="back-btn">⬅ Back</a>
+
+<h1>🌿 Mehndi Ceremony Services</h1>
+
+<div class="container">
+
+<!-- 1 -->
+<div class="service-card">
+<img src="photos/m1.jpg">
+<h3>Mehndi Artists</h3>
+<div class="price">₹4,000 – ₹20,000</div>
+<button onclick="toggleSelect('Mehndi Artists',4000,this)">Select</button>
+</div>
+
+<!-- 2 -->
+<div class="service-card">
+<img src="photos/m2.jpg">
+<h3>Mehndi Stage & Seating</h3>
+<div class="price">₹6,000 – ₹25,000</div>
+<button onclick="toggleSelect('Mehndi Stage & Seating',6000,this)">Select</button>
+</div>
+
+<!-- 3 -->
+<div class="service-card">
+<img src="photos/m3.jpg">
+<h3>Floral & Fabric Backdrop</h3>
+<div class="price">₹5,000 – ₹20,000</div>
+<button onclick="toggleSelect('Floral & Fabric Backdrop',5000,this)">Select</button>
+</div>
+
+<!-- 4 -->
+<div class="service-card">
+<img src="photos/m4.jpg">
+<h3>Theme-Based Mehndi Décor</h3>
+<div class="price">₹8,000 – ₹30,000</div>
+<button onclick="toggleSelect('Theme-Based Mehndi Décor',8000,this)">Select</button>
+</div>
+
+<!-- 5 -->
+<div class="service-card">
+<img src="photos/m5.jpg">
+<h3>Live Music / Dhol / DJ</h3>
+<div class="price">₹5,000 – ₹25,000</div>
+<button onclick="toggleSelect('Live Music / Dhol / DJ',5000,this)">Select</button>
+</div>
+
+<!-- 6 -->
+<div class="service-card">
+<img src="photos/m6.jpg">
+<h3>Photography & Videography</h3>
+<div class="price">₹8,000 – ₹35,000</div>
+<button onclick="toggleSelect('Photography & Videography',8000,this)">Select</button>
+</div>
+
+<!-- 7 -->
+<div class="service-card">
+<img src="photos/m7.jpg">
+<h3>Bride Entry Setup</h3>
+<div class="price">₹4,000 – ₹15,000</div>
+<button onclick="toggleSelect('Bride Entry Setup',4000,this)">Select</button>
+</div>
+
+<!-- 8 -->
+<div class="service-card">
+<img src="photos/m8.jpg">
+<h3>Lighting & Fairy Lights</h3>
+<div class="price">₹3,000 – ₹12,000</div>
+<button onclick="toggleSelect('Lighting & Fairy Lights',3000,this)">Select</button>
+</div>
+
+<!-- 9 -->
+<div class="service-card">
+<img src="photos/m9.jpg">
+<h3>Games & Fun Activities</h3>
+<div class="price">₹2,500 – ₹10,000</div>
+<button onclick="toggleSelect('Games & Fun Activities',2500,this)">Select</button>
+</div>
+
+<!-- 10 -->
+<div class="service-card">
+<img src="photos/m10.jpg">
+<h3>Refreshments & Catering</h3>
+<div class="price">₹6,000 – ₹40,000</div>
+<button onclick="toggleSelect('Refreshments & Catering',6000,this)">Select</button>
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+let selectedServices = [];
+let totalAmount = 0;
+
+function toggleSelect(service, price, btn){
+    price = parseInt(price);
+
+    if(btn.classList.contains("selected")){
+        btn.classList.remove("selected");
+        btn.innerText = "Select";
+        selectedServices = selectedServices.filter(s => s.name !== service);
+        totalAmount -= price;
+    } else {
+        btn.classList.add("selected");
+        btn.innerText = "Selected";
+        selectedServices.push({name:service, price:price});
+        totalAmount += price;
+    }
+}
+
+function proceedToForm(){
+    localStorage.setItem("eventName","Mehndi Ceremony");
+    localStorage.setItem("selectedServices",JSON.stringify(selectedServices));
+    localStorage.setItem("totalAmount",totalAmount);
+    window.location.href = "client.html";
+}
+</script>
+
+<div style="text-align:center;margin:40px 0;">
+    <button onclick="proceedToForm()">Proceed</button>
+</div>
+
+</body>
+</html>

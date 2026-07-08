@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exhibition & Trade Show</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:Poppins;background:linear-gradient(135deg,#ede7f6,#fff6d1);padding:30px}
+h1{text-align:center;color:#4527a0}
+.container{display:flex;gap:25px;flex-wrap:wrap;justify-content:center}
+.card{width:300px;background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.15);text-align:center}
+.card img{width:300px;height:200px;object-fit:cover}
+.price{color:#e53935;font-weight:600}
+button{background:#ff5f5f;color:#fff;border:none;padding:10px 20px;border-radius:6px}
+.back-btn{position:fixed;top:20px;left:20px;background:#444;color:#fff;padding:10px 20px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="packages.html">⬅ Back</a>
+<h1>🏬 Exhibition & Trade Show</h1>
+
+<div class="container">
+<div class="card"><img src="photos/exhibit1.jpg"><h3>Custom Stall Design</h3><div class="price">₹25,000+</div><button onclick="toggleSelect('Custom Stall Design',25000,this)">Select</button></div>
+<div class="card"><img src="photos/exhibit2.jpg"><h3>Branding & Signage</h3><div class="price">₹12,000+</div><button onclick="toggleSelect('Branding & Signage',12000,this)">Select</button></div>
+<div class="card"><img src="photos/exhibit3.jpg"><h3>Lighting & Electrical Setup</h3><div class="price">₹10,000+</div><button onclick="toggleSelect('Lighting & Electrical Setup',10000,this)">Select</button></div>
+<div class="card"><img src="photos/exhibit4.jpg"><h3>Product Display Area</h3><div class="price">₹15,000+</div><button onclick="toggleSelect('Product Display Area',15000,this)">Select</button></div>
+<div class="card"><img src="photos/exhibit5.jpg"><h3>Event Staffing</h3><div class="price">₹8,000+</div><button onclick="toggleSelect('Event Staffing',8000,this)">Select</button></div>
+</div>
+
+<script>
+let selectedServices=[],totalAmount=0;
+function toggleSelect(n,p,b){
+p=parseInt(p);
+if(b.classList.contains("selected")){
+b.classList.remove("selected");b.innerText="Select";b.style.background="#ff5f5f";
+selectedServices=selectedServices.filter(s=>s.name!==n);totalAmount-=p;
+}else{
+b.classList.add("selected");b.innerText="Selected";b.style.background="green";
+selectedServices.push({name:n,price:p});totalAmount+=p;
+}}
+function proceedToForm(){
+localStorage.setItem("selectedServices",JSON.stringify(selectedServices));
+localStorage.setItem("totalAmount",totalAmount);
+localStorage.setItem("eventName","Exhibition & Trade Show");
+window.location.href="client.html";
+}
+</script>
+
+<div style="text-align:center;margin:40px">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+
+</body>
+</html>

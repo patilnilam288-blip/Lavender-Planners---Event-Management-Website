@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Google Fonts: Poppins + Great Vibes -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <title>Lavender Planners — Our Beautiful Events</title>
+  <style>
+    :root{
+      --lavender:#9b7bd3;
+      --lavender-2:#c9b6f0;
+      --accent:#FF6B35;
+      --bg:#f8f6fb;
+      --text:#2b2b2b;
+      --muted:#6b6b6b;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.35;
+      padding:32px;
+    }
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto 28px;}
+  .logo-header {
+  background: #faf6ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: fadeSlideIn 2s ease;
+}
+
+.logo-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 25px;
+  object-fit: cover;
+  box-shadow: 0 5px 20px rgba(155, 89, 182, 0.3);
+  transition: transform 0.5s ease;
+}
+
+.logo-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #9b59b6;
+  letter-spacing: 1.5px;
+  transition: all 0.4s ease;
+  text-shadow: 0 3px 10px rgba(155, 89, 182, 0.2);
+}
+
+/* Subtle entry animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hover animation */
+.logo-container:hover .logo-image {
+  transform: scale(1.15) rotate(5deg);
+}
+
+.logo-container:hover .logo-text {
+  color: #a26bff;
+  transform: scale(1.1);
+  text-shadow: 0 5px 15px rgba(162, 107, 255, 0.4);
+}
+
+    nav ul{display:flex;gap:18px;align-items:center;list-style:none}
+    nav a{color:var(--text);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;transition:all .3s ease}
+    nav a:hover{background:linear-gradient(90deg, rgba(155,123,211,0.12), rgba(201,182,240,0.08));transform:translateY(-3px)}
+    .cta{background:linear-gradient(90deg,var(--lavender),var(--lavender-2));color:white;padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(155,123,211,0.18)}
+
+    .hero{max-width:1200px;margin:0 auto;position:relative;overflow:hidden;padding:28px;border-radius:20px;box-shadow:0 18px 50px rgba(69,0,86,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.7) 100%);}
+
+    .hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:220%;z-index:0;filter:blur(56px);opacity:0.9;background:conic-gradient(from 120deg at 50% 50%, rgba(155,123,211,0.20), rgba(201,182,240,0.18), rgba(255,107,53,0.07), rgba(155,123,211,0.20));transform:rotate(0deg);animation:rotateGrad 18s linear infinite;}
+
+    @keyframes rotateGrad{0%{transform:rotate(0deg)}50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;position:relative;z-index:1}
+
+    .hero-left{padding:18px}
+    h1{font-size:40px;line-height:1.02;margin-bottom:12px;letter-spacing:-0.02em;animation:fadeSlide 2s ease-out both;}
+    @keyframes fadeSlide{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+
+    .eyebrow{display:inline-block;background:linear-gradient(90deg,var(--lavender-2),var(--lavender));color:white;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;margin-bottom:14px;animation:slideIn 2s ease-in-out both;}
+    @keyframes slideIn{0%{opacity:0;transform:translateX(-50px)}100%{opacity:1;transform:translateX(0)}}
+
+    p.lead{color:var(--muted);font-size:16px;margin-bottom:20px;animation:fadeIn 3s ease-in-out both;}
+    @keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+
+    .headline-animated{display:inline-block;position:relative;padding-right:6px}
+    .headline-animated .word-wrap{display:inline-block;overflow:hidden;vertical-align:bottom;height:46px}
+    .headline-animated b{display:block}
+    .rotating-words{animation:rollWords 6s steps(3) infinite}
+    @keyframes rollWords{0%{transform:translateY(0)}33%{transform:translateY(-46px)}66%{transform:translateY(-92px)}100%{transform:translateY(0)}}
+
+    .actions{display:flex;gap:12px;align-items:center;margin-top:14px;animation:fadeUp 3s ease-in-out both;}
+    @keyframes fadeUp{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:translateY(0)}}
+
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;transition:all .3s ease}
+    .btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(155,123,211,0.2)}
+    .btn-outline{background:white;border:1px solid rgba(43,43,43,0.06)}
+
+    .card{background:rgba(255,255,255,0.6);padding:12px;border-radius:14px;display:flex;flex-direction:column;gap:10px;animation:floatCard 4s ease-in-out infinite alternate;}
+    @keyframes floatCard{0%{transform:translateY(0)}100%{transform:translateY(-12px)}}
+
+    .card .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .thumbs img {
+  width:200px;
+  height:160px;      /* increased */
+  object-fit:cover;
+}
+    .thumbs img:hover{transform:scale(1.05);box-shadow:0 8px 20px rgba(155,123,211,0.2)}
+
+    .card video{width:100%;height:200px;object-fit:cover;border-radius:10px;animation:neonGlow 6s ease-in-out infinite;}
+    @keyframes neonGlow{0%,100%{box-shadow:0 0 20px rgba(155,123,211,0.6)}50%{box-shadow:0 0 40px rgba(201,182,240,0.8)}}
+
+    .petal{position:absolute;border-radius:50%;opacity:0.9;mix-blend-mode:screen}
+    .petal.p1{width:120px;height:120px;right:12%;top:-20px;background:linear-gradient(180deg,var(--lavender),var(--lavender-2));animation:float1 8s ease-in-out infinite}
+    .petal.p2{width:80px;height:80px;left:-30px;bottom:0;background:linear-gradient(180deg,var(--lavender-2),#fff);animation:float2 10s ease-in-out infinite}
+    .petal.p3{width:60px;height:60px;right:6%;bottom:-24px;background:linear-gradient(180deg,#ffd8c6,rgba(255,107,53,0.12));animation:float3 7s ease-in-out infinite}
+
+    @keyframes float1{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(18px) rotate(20deg)}100%{transform:translateY(0) rotate(0deg)}}
+    @keyframes float2{0%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(10deg)}100%{transform:translateY(0) rotate(-5deg)}}
+    @keyframes float3{0%{transform:translateY(0)}50%{transform:translateY(22px)}100%{transform:translateY(0)}}
+
+    @media (max-width:920px){.hero-grid{grid-template-columns:1fr}nav ul{display:none}}
+    @media (max-width:520px){h1{font-size:28px}.brand img{width:48px;height:48px}}
+
+    .events-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--lavender);
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lavender), var(--accent));
+    margin: 10px auto 0;
+    border-radius: 4px;
+  }
+
+  .events-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* ← This makes 3 in one row */
+  gap: 30px;
+  padding: 0 20px;
+}
+
+  .event-box {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .event-box img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .event-box p {
+    font-weight: 600;
+    color: var(--text);
+    padding: 14px;
+    font-size: 1rem;
+    background: rgba(255,255,255,0.9);
+  }
+
+  .event-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 36px rgba(155, 123, 211, 0.25);
+  }
+
+  .event-box:hover img {
+    transform: scale(1.08);
+  }
+
+  @media (max-width: 600px) {
+    .section-title { font-size: 1.6rem; }
+    .event-box img { height: 160px; }
+  }
+  /* ===== BACK BUTTON ===== */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+
+  padding: 8px 16px;
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, var(--lavender), var(--lavender-2));
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+
+  box-shadow: 0 6px 18px rgba(155, 123, 211, 0.35);
+  z-index: 9999;
+
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: translateX(-6px);
+  box-shadow: 0 10px 26px rgba(155, 123, 211, 0.5);
+  background: linear-gradient(90deg, var(--lavender-2), var(--lavender));
+}
+
+  </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn">← Back</a>
+  <header class="topbar">
+   <header class="logo-header">
+  <div class="logo-container">
+    <img src="photos/pic9.jpg" alt="Lavender Planners Logo" class="logo-image">
+    <h1 class="logo-text">Lavender Planners</h1>
+  </div>
+</header>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#events">Events</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact" class="cta">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <span class="eyebrow">Our Work</span>
+        <h1>
+          <span class="headline-animated">
+            <span style="display:block">Our beautiful events</span>
+            <span class="word-wrap" aria-hidden="true" style="height:46px">
+              <span class="rotating-words">
+                <b style="height:46px;display:block">— Explore the stunning</b>
+                <b style="height:46px;display:block">— Discover elegant decor</b>
+                <b style="height:46px;display:block">— Crafted with love</b>
+              </span>
+            </span>
+          </span>
+        </h1>
+        <p class="lead">Explore the stunning events and decoration crafted by <strong>Lavender Planners</strong>. From dreamy florals to curated lighting — we transform spaces into memories.</p>
+        <div class="actions">
+          <button class="btn" onclick="document.location='#gallery'">View Gallery</button>
+          <button class="btn btn-outline" onclick="document.location='#contact'">Get a Quote</button>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:800">Featured Moments</div>
+          <div style="font-size:12px;color:var(--muted)">See more →</div>
+        </div>
+<video autoplay muted loop playsinline 
+       poster="photos/f1.jpg" 
+       src="https://cdn.coverr.co/videos/coverr-wedding-decorations-1236/1080p.mp4">
+</video>
+        <div class="thumbs">
+          <div class="thumbs">
+  <img src="photos/f2.jpg?" alt="Featured 1">
+  <img src="photos/f3.jpg" alt="Featured 2">
+  <img src="photos/f4.jpg" alt="Featured 3">
+  <img src="photos/f5.jpg" alt="Featured 4">
+</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+  </main>
+  <!-- 🌸 Event Boxes Section -->
+<section class="events-section">
+  <h2 class="section-title">Our Signature Events</h2>
+  <div class="events-grid">
+
+    <a href="wedding.html" class="event-box" style="text-decoration:none; color:inherit;">
+        <img src="photos/pic1.jpg" alt="Enchanted Weddings">
+        <p>Enchanted Weddings</p>
+    </a>
+
+    <a href="Engagement.html" class="event-box" style="text-decoration:none; color:inherit;">
+        <img src="photos/pic2.jpg" alt="Dreamy Engagements">
+        <p>Dreamy Engagements</p>
+    </a>
+
+    <a href="birthday.html" class="event-box" style="text-decoration:none; color:inherit;">
+        <img src="photos/pic3.jpg" alt="Birthday Celebrations">
+        <p>Birthday Celebrations</p>
+    </a>
+
+    <a href="baby.html" class="event-box" style="text-decoration:none; color:inherit;">
+        <img src="photos/pic4.jpg" alt="Baby Showers">
+        <p>Baby Showers</p>
+    </a>
+
+    <a href="corporate.html" class="event-box" style="text-decoration:none; color:inherit;">
+        <img src="photos/pic5.jpg" alt="Corporate Events">
+        <p>Corporate Events</p>
+    </a>
+
+    <a href="festive.html" class="event-box" style="text-decoration:none; color:inherit;">
+        <img src="photos/pic6.jpg" alt="Festive Decor">
+        <p>Festive Decor</p>
+    </a>
+
+    
+
+</div>
+</section>
+
+</body>
+</html>

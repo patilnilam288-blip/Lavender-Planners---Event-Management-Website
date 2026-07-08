@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reception Packages</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#fdfbfb,#ebedee);
+}
+
+.page-title{
+    text-align:center;
+    padding:40px 0;
+    font-size:32px;
+    font-weight:600;
+    color:#333;
+}
+
+.package-container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    padding-bottom:60px;
+}
+
+.package-card{
+    width:400px;
+    border-radius:20px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    text-decoration:none;
+    position:relative;
+    transition:0.4s;
+}
+
+/* Hover Zoom */
+.package-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Shine Effect */
+.package-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-75%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(120deg,rgba(255,255,255,0.2),rgba(255,255,255,0.6),rgba(255,255,255,0.2));
+    transform:skewX(-25deg);
+}
+
+.package-card:hover::before{
+    animation:shine 1s;
+}
+
+@keyframes shine{
+    100%{
+        left:125%;
+    }
+}
+
+.package-card img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+.package-info{
+    padding:20px;
+    text-align:center;
+}
+
+.package-info h2{
+    margin:10px 0;
+}
+
+.silver h2{ color:#7f8c8d; }
+.gold h2{ color:#d4af37; }
+.platinum h2{ color:#6c7a89; }
+
+.package-info p{
+    font-size:14px;
+    color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-title">
+    Reception Packages
+</div>
+
+<div class="package-container">
+
+    <!-- Silver Package -->
+    <a href="rsilver.html" class="package-card silver">
+        <img src="photos/silverreception.png" alt="Silver Reception Package">
+        <div class="package-info">
+            <h2>Silver Reception Package</h2>
+            <p>Elegant stage decor, lighting & basic catering setup.</p>
+        </div>
+    </a>
+
+    <!-- Gold Package -->
+    <a href="rgold.html" class="package-card gold">
+        <img src="photos/goldreception.png" alt="Gold Reception Package">
+        <div class="package-info">
+            <h2>Gold Reception Package</h2>
+            <p>Premium decor, live music & enhanced dining experience.</p>
+        </div>
+    </a>
+
+    <!-- Platinum Package -->
+    <a href="rplatinum.html" class="package-card platinum">
+        <img src="photos/platinumreception.png" alt="Platinum Reception Package">
+        <div class="package-info">
+            <h2>Platinum Reception Package</h2>
+            <p>Luxury theme decor, celebrity entry & royal catering.</p>
+        </div>
+    </a>
+
+</div>
+
+</body>
+</html>

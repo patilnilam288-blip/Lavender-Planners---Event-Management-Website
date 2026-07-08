@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Classic Baby Shower Package</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffe5f0, #fff6d1);
+        margin: 0;
+        padding: 30px;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 30px;
+        color: #c2185b;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+    }
+
+    .service-card {
+        width: 300px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        padding-bottom: 15px;
+        overflow: hidden;
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.25);
+    }
+
+    .service-card img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .service-card h3 {
+        margin: 12px 0 5px;
+        font-size: 20px;
+    }
+
+    .price {
+        font-weight: 600;
+        color: #e53935;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    button {
+        background: #ff5f5f;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 6px;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #ff3d3d;
+    }
+
+    .back-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        padding: 10px 20px;
+        background: #444;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .proceed-btn {
+        display: block;
+        margin: 40px auto;
+        padding: 12px 28px;
+        font-size: 18px;
+        background: linear-gradient(90deg, #9b7bd3, #c9b6f0);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .proceed-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(155, 123, 211, 0.3);
+    }
+
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="eventpackages.html">⬅ Back</a>
+
+<h1>🎀 Classic Baby Shower Services</h1>
+
+<div class="container">
+
+    <div class="service-card">
+        <img src="photos/babyservice1.jpg" alt="Elegant Pastel Decor">
+        <h3>Elegant Pastel Decor</h3>
+        <div class="price">₹15,000</div>
+        <button onclick="toggleSelect('Elegant Pastel Decor', 15000, this)">Select</button>
+    </div>
+
+    <div class="service-card">
+        <img src="photos/babyservice2.jpg" alt="Floral Arrangements">
+        <h3>Floral Arrangements</h3>
+        <div class="price">₹10,000</div>
+        <button onclick="toggleSelect('Floral Arrangements', 10000, this)">Select</button>
+    </div>
+
+    <div class="service-card">
+        <img src="photos/babyservice3.jpg" alt="Cake & Dessert Setup">
+        <h3>Cake & Dessert Setup</h3>
+        <div class="price">₹8,000</div>
+        <button onclick="toggleSelect('Cake & Dessert Setup', 8000, this)">Select</button>
+    </div>
+
+    <div class="service-card">
+        <img src="photos/babyservice4.jpg" alt="Catering & Refreshments">
+        <h3>Catering & Refreshments</h3>
+        <div class="price">₹20,000</div>
+        <button onclick="toggleSelect('Catering & Refreshments', 20000, this)">Select</button>
+    </div>
+
+    <div class="service-card">
+        <img src="photos/babyservice5.jpg" alt="Photography Coverage">
+        <h3>Photography Coverage</h3>
+        <div class="price">₹12,000</div>
+        <button onclick="toggleSelect('Photography Coverage', 12000, this)">Select</button>
+    </div>
+
+</div>
+
+<button class="proceed-btn" onclick="proceedToForm()">Proceed to Booking</button>
+
+<script>
+let selectedServices = [];
+let totalAmount = 0;
+
+function toggleSelect(serviceName, price, btn) {
+    price = parseInt(price);
+
+    if (btn.classList.contains("selected")) {
+        // Remove selection
+        btn.classList.remove("selected");
+        btn.innerText = "Select";
+        btn.style.background = "#ff5f5f";
+
+        selectedServices = selectedServices.filter(s => s.name !== serviceName);
+        totalAmount -= price;
+
+    } else {
+        // Add selection
+        btn.classList.add("selected");
+        btn.innerText = "Selected";
+        btn.style.background = "green";
+
+        selectedServices.push({ name: serviceName, price: price });
+        totalAmount += price;
+    }
+}
+
+function proceedToForm() {
+    if(selectedServices.length === 0){
+        alert("Please select at least one service to proceed!");
+        return;
+    }
+
+    localStorage.setItem("selectedServices", JSON.stringify(selectedServices));
+    localStorage.setItem("totalAmount", totalAmount);
+    localStorage.setItem("eventName", "Classic Baby Shower");
+
+    window.location.href = "client.html";
+}
+</script>
+
+</body>
+</html>

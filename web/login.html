@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Sign Up</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+
+        /* 🌟 Background Image Added */
+        background: url("photos/post4.jpg") no-repeat center center/cover;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+   .wrapper {
+    width: 900px;
+    min-height: 500px;
+
+    background: rgba(255,255,255,0.85);   /* glass effect back */
+    backdrop-filter: blur(6px);
+
+    border-radius: 20px;
+    display: flex;                        /* LEFT + RIGHT aligned */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+.left {
+    width: 50%;
+    padding: 40px;
+    overflow-y: auto;                    /* scroll if content large */
+}
+
+    .tabs {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 40px;
+        border-bottom: 2px solid #ccc;
+        padding-bottom: 10px;
+    }
+
+    .tab {
+        font-size: 22px;
+        cursor: pointer;
+        font-weight: 600;
+        color: #888;
+        transition: 0.3s;
+    }
+
+    .active {
+        color: #1ca68d;
+        border-bottom: 3px solid #1ca68d;
+        padding-bottom: 5px;
+    }
+
+    .input-box {
+        margin-bottom: 20px;
+    }
+
+    .input-box input {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 25px;
+        border: 1px solid #cfcfcf;
+        outline: none;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .input-box input:focus {
+        border-color: #1ca68d;
+        box-shadow: 0 0 8px rgba(28,166,141,0.3);
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 25px;
+        background: #1ca68d;
+        color: white;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    /* RIGHT VIDEO SECTION */
+    .right {
+        width: 50%;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .right video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* hide forms */
+    #signupForm {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <!-- Left content -->
+    <div class="left">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showLogin()">Login</div>
+            <div class="tab" onclick="showSignup()">Sign Up</div>
+        </div>
+
+       <!-- Login Form -->
+<form id="loginForm" action="login.jsp" method="post">
+    <div class="input-box">
+        <input type="text" name="loginId" placeholder="Email or Phone" required>
+    </div>
+
+    <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required>
+    </div>
+
+    <button class="btn" type="submit">Login</button>
+</form>
+
+<!-- Signup Form -->
+<form id="signupForm" action="signup.jsp" method="post">
+    
+    
+    <div class="input-box">
+        <input type="text" name="fullname" placeholder="Full Name" required>
+    </div>
+    
+      <div class="input-box">
+       <input type="number" name="Age" placeholder="Age" required>
+    </div>
+    
+     <div class="input-box">
+      <input type="date" name="DOB" required>
+    </div>
+    
+    <div class="input-box">
+        <input type="email" name="email" placeholder="Email" required>
+    </div>
+    
+    <div class="input-box">
+        <input type="text" name="username" placeholder="Username" required>
+    </div>
+
+    <div class="input-box">
+        <input type="password" name="password" placeholder="Password" required>
+    </div>
+
+    
+
+    <button class="btn" type="submit">Sign Up</button>
+</form>
+    </div>
+
+    <!-- RIGHT VIDEO -->
+    <div class="right">
+        <video autoplay muted loop playsinline>
+            <source src="videos/post.mp4" type="video/mp4">
+        </video>
+    </div>
+
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("signupForm").style.display = "none";
+
+    document.querySelectorAll(".tab")[0].classList.add("active");
+    document.querySelectorAll(".tab")[1].classList.remove("active");
+}
+
+function showSignup() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("signupForm").style.display = "block";
+
+    document.querySelectorAll(".tab")[1].classList.add("active");
+    document.querySelectorAll(".tab")[0].classList.remove("active");
+}
+</script>
+
+</body>
+</html>

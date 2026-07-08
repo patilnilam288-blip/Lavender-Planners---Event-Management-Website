@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contact Us — Lavender Planners</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+
+<style>
+  :root{
+    --bg: #fbf9ff;
+    --panel: #fffaf8;
+    --accent: #6a5acd;           /* lavender accent */
+    --pastel-1: #FDECEF;         /* pastel peach */
+    --pastel-2: #EAF8F0;         /* pastel mint */
+    --pastel-3: #F0EEFF;         /* pastel lavender */
+    --muted:#7d7d7d;
+    --dark:#222;
+    --max:1200px;
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(180deg,var(--bg), #fff);color:var(--dark);-webkit-font-smoothing:antialiased}
+  .wrap
+  {
+        max-width:1200px;
+  margin:0 auto;
+  padding:28px 28px 12px; /* reduce bottom padding */
+  }
+
+  /* animated hero with soft pastel gradient + floating blurred blobs */
+  .hero{
+    position:relative;
+    height:170px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    margin-bottom:26px;
+    overflow:hidden;
+    background: linear-gradient(135deg, var(--pastel-3) 0%, var(--pastel-1) 50%, var(--pastel-2) 100%);
+    background-size: 300% 300%;
+    animation: gradientShift 10s linear infinite;
+    box-shadow: 0 8px 30px rgba(102,81,255,0.06), inset 0 -6px 24px rgba(0,0,0,0.03);
+  }
+  .hero::before, .hero::after{
+    content:'';
+    position:absolute;
+    filter: blur(30px);
+    opacity:0.55;
+    transform: translate3d(0,0,0);
+  }
+  .hero::before{
+    width:300px;height:300px;border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, rgba(106,90,205,0.18), rgba(106,90,205,0.02));
+    left:-80px; top:-60px;
+    animation: floatSlow 8s ease-in-out infinite;
+  }
+  .hero::after{
+    width:260px;height:260px;border-radius:50%;
+    background: radial-gradient(circle at 70% 70%, rgba(255,159,28,0.14), rgba(255,159,28,0.02));
+    right:-80px; bottom:-40px;
+    animation: floatSlow 10s ease-in-out infinite reverse;
+  }
+  @keyframes gradientShift {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+  @keyframes floatSlow {
+    0%{ transform: translateY(0) }
+    50%{ transform: translateY(-18px) }
+    100%{ transform: translateY(0) }
+  }
+
+  .hero-inner{position:relative;z-index:2;text-align:center}
+  .hero h1{font-family:'Playfair Display',serif;font-size:40px;margin:0;color:#2b2b2b;letter-spacing:.6px;transform:translateY(12px);opacity:0;animation:enter .9s cubic-bezier(.2,.9,.2,1) forwards}
+  .hero p{margin:6px 0 0;color:rgba(43,43,43,0.7);opacity:0;animation:enter .9s .18s cubic-bezier(.2,.9,.2,1) forwards}
+  @keyframes enter{to{transform:none;opacity:1}}
+
+  /* main grid */
+  .grid{display:grid;grid-template-columns:1fr 420px;gap:30px;margin-bottom:30px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+
+  /* left panel (info) with soft slide-up reveal */
+  .info{
+    background:var(--panel);padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(16,16,32,0.04);
+    transform:translateY(20px);opacity:0;animation:fadeUp .7s .15s ease-out forwards;
+  }
+  .info h2{font-family:'Playfair Display',serif;margin:0 0 6px;color:var(--dark)}
+  .info p.lead{color:var(--muted);margin:0 0 18px}
+  .contacts{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+  .contact-row{display:flex;gap:14px;align-items:flex-start}
+  .icon{width:46px;height:46px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(16,16,32,0.04);font-size:20px;transition:transform .36s cubic-bezier(.2,.9,.2,1)}
+  .contact-row:hover .icon{transform:translateY(-6px)}
+  .contact-meta{font-size:14px;color:var(--muted)}
+  .contact-meta strong{display:block;color:var(--dark);font-weight:600;margin-bottom:6px}
+
+  /* right panel (form) with glassy look and focus animations */
+  .panel{
+    background:linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,255,255,0.98));padding:22px;border-radius:12px;box-shadow:0 12px 30px rgba(16,16,32,0.06);
+    transform:translateY(26px);opacity:0;animation:fadeUp .7s .28s ease-out forwards;
+    border:1px solid rgba(106,90,205,0.04);
+  }
+  @keyframes fadeUp{to{transform:none;opacity:1}}
+  .panel h3{margin:0 0 6px;font-family:'Playfair Display',serif;font-size:20px}
+  .panel p{margin:0 0 12px;color:var(--muted);font-size:14px}
+  form .row{display:flex;gap:10px;margin-bottom:10px}
+  form input, form textarea{
+    width:100%;padding:12px;border:1px solid #eee;border-radius:8px;font-size:14px;background:#fff;outline:none;transition:box-shadow .22s, border-color .22s, transform .12s;
+  }
+  form input:focus, form textarea:focus{
+    box-shadow: 0 8px 24px rgba(106,90,205,0.12);
+    border-color: rgba(106,90,205,0.36);
+    transform: translateY(-2px);
+  }
+  form textarea{min-height:120px;resize:vertical}
+  .btn{
+    display:inline-block;padding:10px 18px;background:linear-gradient(90deg,var(--accent), #8d6ef6);color:#fff;border-radius:10px;text-decoration:none;border:none;cursor:pointer;font-weight:700;letter-spacing:.4px;
+    box-shadow:0 10px 30px rgba(106,90,205,0.14);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  .btn:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(106,90,205,0.18);filter:brightness(1.02)}
+
+  .small{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* app banner with subtle parallax overlay */
+  .app-banner{background: linear-gradient(180deg, rgba(106,90,205,0.14), rgba(255,159,28,0.06)), url('../public/images/app-banner.jpg') center/cover;padding:34px;border-radius:8px;color:#fff;text-align:center;margin:30px 0;position:relative;overflow:hidden}
+  .app-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.06))}
+  .app-banner .inner{position:relative;z-index:2;max-width:900px;margin:0 auto}
+  .app-banner h3{font-family:'Playfair Display',serif;margin:0 0 6px}
+  .app-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+  .app-btn{display:inline-block;padding:8px 12px;background:rgba(255,255,255,0.95);color:#111;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;transition:transform .18s}
+  .app-btn:hover{transform:translateY(-6px)}
+
+  /* features strip */
+  .features
+  {
+       display:flex;
+  gap:18px;
+  justify-content:space-between;
+  margin:28px 0 20px;  /* balanced spacing */
+  padding:22px 16px;
+  border-radius:14px;
+  background:#fffaf8;
+  box-shadow:0 10px 30px rgba(16,16,32,0.05);
+  }
+  .feature
+  { flex:1;
+  text-align:center;
+  font-size:13px;
+  color:#777;
+  }
+  .feature strong
+  {
+     display:block;
+  color:#222;
+  margin-top:6px;
+  font-weight:600;
+  }
+
+  /* map */
+  .map
+  {
+  margin:20px 0 18px;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(16,16,32,0.06);
+  }
+  iframe{width:100%;height:360px;border:0;display:block}
+
+  /* subscribe */
+  .subscribe
+  {
+      margin-top:16px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 10px 30px rgba(16,16,32,0.04);
+  }
+  .subscribe input{padding:12px;border:1px solid #e6e6e6;border-radius:8px;width:320px;transition:box-shadow .18s}
+  .subscribe input:focus{box-shadow:0 12px 30px rgba(106,90,205,0.08);border-color:rgba(106,90,205,0.18)}
+  .subscribe .btn{padding:12px 18px}
+
+  /* footer note */
+  .legal
+  { margin-top:12px;
+  padding-bottom:10px;
+  color:#777;
+  font-size:13px;
+  text-align:center;
+  }
+
+  /* small helpers */
+  .muted{color:var(--muted)}
+  .h-gap{height:18px}
+
+  /* validation error style */
+  .error{border-color:#e66 !important;box-shadow:0 0 0 3px rgba(230,80,80,0.06)}
+
+  /* responsive tweaks */
+  @media (max-width:720px){
+    .wrap{padding:18px}
+    .hero{height:140px;border-radius:10px}
+    .hero h1{font-size:28px}
+    .grid{grid-template-columns:1fr}
+    .contacts{gap:10px}
+    .features{flex-direction:column;align-items:stretch}
+    .subscribe{flex-direction:column}
+    .subscribe input{width:100%}
+  }
+</style>
+
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- back button -->
+    <a href="index.html" style="position:fixed;left:16px;top:16px;background:var(--accent);color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.12);z-index:60;font-weight:600">← Home</a>
+
+    <!-- hero -->
+    <section class="hero" aria-hidden="true">
+      <div class="hero-inner">
+        <h1>Contact Us</h1>
+        <p class="muted">Home / Contact Us</p>
+      </div>
+    </section>
+
+    <!-- main two-column area -->
+    <div class="grid">
+      <!-- left: info -->
+      <aside class="info" aria-label="Contact information">
+        <h2>Speak With Us</h2>
+        <p class="lead">We’re here to help. Reach out for bespoke planning, quotes or general enquiries — we reply within 24 hours.</p>
+
+        <div class="contacts">
+          <div class="contact-row">
+            <div class="icon">🏬</div>
+            <div class="contact-meta"><strong>Store Address</strong> No. 58A, Main Street, Baltimore, MD, USA 45602</div>
+          </div>
+
+          <div class="contact-row">
+            <div class="icon">📞</div>
+            <div class="contact-meta"><strong>Call Us</strong> (253) 352-6258</div>
+          </div>
+
+          <div class="contact-row">
+            <div class="icon">✉️</div>
+            <div class="contact-meta"><strong>Mail Us</strong> hello@lavenderplanners.com</div>
+          </div>
+
+          <div class="contact-row">
+            <div class="icon">🌐</div>
+            <div class="contact-meta"><strong>Website</strong> lavenderplanners.example.com</div>
+          </div>
+        </div>
+
+        <div class="h-gap"></div>
+
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <img src="../public/images/logo-partner1.png" alt="" style="height:28px;opacity:.85">
+          <img src="../public/images/logo-partner2.png" alt="" style="height:28px;opacity:.85">
+          <img src="../public/images/logo-partner3.png" alt="" style="height:28px;opacity:.85">
+        </div>
+      </aside>
+
+      <!-- right: form -->
+      <section class="panel" aria-label="Contact form">
+        <h3>24/7 Support</h3>
+        <p>Have a question? Send us a message — we’ll get back as soon as possible.</p>
+
+        <form id="contactForm" onsubmit="return submitContact(event)" novalidate>
+          <div class="row">
+            <input type="text" id="firstName" placeholder="First name" required>
+            <input type="text" id="lastName" placeholder="Last name">
+          </div>
+          <div class="row">
+            <input type="email" id="email" placeholder="Email address" required>
+            <input type="tel" id="phone" placeholder="Phone number">
+          </div>
+          <div>
+            <textarea id="message" placeholder="Additional message" required></textarea>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <button class="btn" type="submit">Send Message</button>
+            <div class="small">Or call us at <strong>(253) 352-6258</strong></div>
+          </div>
+        </form>
+
+        <div class="small" style="margin-top:18px">We respect your privacy. Your details will never be shared.</div>
+      </section>
+    </div>
+
+  
+
+    <!-- features -->
+    <div class="features" aria-hidden="false">
+      <div class="feature">🚚 <strong>Timely Delivery</strong><span class="muted">On-time setup & delivery</span></div>
+      <div class="feature">📦 <strong>Free Shipping</strong><span class="muted">Orders over $150</span></div>
+      <div class="feature">⏰ <strong>24/7 Support</strong><span class="muted">Always online for you</span></div>
+      <div class="feature">🔒 <strong>Secure Payment</strong><span class="muted">Safe & encrypted</span></div>
+      <div class="feature">✅ <strong>Safe Check Out</strong><span class="muted">Trusted checkout options</span></div>
+    </div>
+
+    <!-- map -->
+    <div class="map" aria-label="Location map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24156.123456789!2d-74.011!3d40.706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDQyJzQ2LjAiTiA3NMKwMDEnMjUuMCJX!5e0!3m2!1sen!2sus!4v1600000000000" loading="lazy" referrerpolicy="no-referrer-when-downgrade" aria-hidden="false"></iframe>
+    </div>
+
+    <!-- subscribe -->
+    <div class="subscribe" role="form" aria-label="Subscribe">
+      <input id="newsletter" type="email" placeholder="Enter your email to subscribe">
+      <button class="btn" onclick="subscribe()">Subscribe</button>
+    </div>
+
+    <div class="legal">© <strong>Lavender Planners</strong> — Crafted with care</div>
+
+  </div>
+
+  <script>
+    // basic client validation + UX
+    function showError(el){ el.classList.add('error'); el.focus(); }
+    function clearErrors(form){
+      form.querySelectorAll('.error').forEach(i=>i.classList.remove('error'));
+    }
+
+    function submitContact(e){
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      clearErrors(form);
+      const f = form.firstName, email = form.email, msg = form.message;
+      // minimal checks
+      if(!f.value.trim()){ showError(f); return false; }
+      if(!/^\S+@\S+\.\S+$/.test(email.value)){ showError(email); return false; }
+      if(msg.value.trim().length < 8){ showError(msg); return false; }
+
+      // simulate send
+      alert('Message sent — we will contact you soon.');
+      form.reset();
+      return false;
+    }
+
+    function subscribe(){
+      const el = document.getElementById('newsletter');
+      if(!/^\S+@\S+\.\S+$/.test(el.value || '')){ el.classList.add('error'); el.focus(); return; }
+      alert('Subscribed — thank you!');
+      el.value='';
+    }
+  </script>
+</body>
+</html>

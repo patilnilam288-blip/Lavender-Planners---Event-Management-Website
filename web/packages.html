@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Packages</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 40px;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #ff7eb3, transparent 40%),
+        radial-gradient(circle at bottom right, #65c7f7, transparent 40%),
+        linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.section-title {
+    margin: 50px 0 20px;
+    font-size: 26px;
+    color: #fff;
+    border-left: 5px solid #ff512f;
+    padding-left: 15px;
+}
+
+.wrapper {
+    position: relative;
+    margin-bottom: 50px;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.arrow.left { left: 5px; }
+.arrow.right { right: 5px; }
+
+.container {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 30px 15px;
+    scroll-behavior: smooth;
+}
+
+.container::-webkit-scrollbar {
+    display: none;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    min-width: 300px;
+    min-height: 500px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+}
+
+.card h2 {
+    color: #fff;
+    margin: 15px 0 8px;
+}
+
+.card p {
+    color: #eee;
+    font-size: 14px;
+    padding: 0 15px 15px;
+}
+
+.view-btn {
+    margin-bottom: 18px;
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: #fff;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ Our Event Packages ✨</h1>
+
+<!-- ================= WEDDING EVENTS ================= -->
+<h2 class="section-title">Wedding & Social Events</h2>
+<div class="wrapper">
+    <button class="arrow left">&#8592;</button>
+    <button class="arrow right">&#8594;</button>
+    <div class="container">
+        <a href="weddingp.html" class="card-link">
+            <div class="card">
+                <img src="photos/qw1.jpg">
+                <h2>Wedding Package</h2>
+                <p>Royal decor, stage setup, catering & photography.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="engagementp.html" class="card-link">
+            <div class="card">
+                <img src="photos/qw2.jpg">
+                <h2>Engagement Package</h2>
+                <p>Ring ceremony décor with floral & lighting setup.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="haldip.html" class="card-link">
+            <div class="card">
+                <img src="photos/h11.jpg">
+                <h2>Haldi Package</h2>
+                <p>A ceremony where love glows brighter than turmeric.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="mehndip.html" class="card-link">
+            <div class="card">
+                <img src="photos/qw3.jpg">
+                <h2>Mehndi Package</h2>
+                <p>Colorful décor, seating & mehndi artists.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="receptionp.html" class="card-link">
+            <div class="card">
+                <img src="photos/qw6.jpg">
+                <h2>Reception Package</h2>
+                <p>Grand décor, catering & photography setup.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- ================= CORPORATE EVENTS ================= -->
+<h2 class="section-title">Corporate Events</h2>
+<div class="wrapper">
+    <button class="arrow left">&#8592;</button>
+    <button class="arrow right">&#8594;</button>
+    <div class="container">
+        <a href="meetingp.html" class="card-link">
+            <div class="card">
+                <img src="photos/cc1.jpg">
+                <h2>Corporate Meeting & Conference</h2>
+                <p>AV setup, stage, seating & coordination.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href=" productp.html" class="card-link">
+            <div class="card">
+                <img src="photos/cc2.jpg">
+                <h2>Product Launch Event</h2>
+                <p>Branding, LED wall, stage & media coverage.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="kitip.html" class="card-link">
+            <div class="card">
+                <img src="photos/cc3.jpg">
+                <h2>Corporate Party / Annual Party</h2>
+                <p>Theme décor, DJ, lighting & entertainment.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="Seminar .html" class="card-link">
+            <div class="card">
+                <img src="photos/cc4.jpg">
+                <h2>Seminar & Workshop</h2>
+                <p>Presentation setup & professional coordination.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="Exhibition.html" class="card-link">
+            <div class="card">
+                <img src="photos/cc5.jpg">
+                <h2>Exhibition & Trade Show</h2>
+                <p>Stall design, branding & event management.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- ================= BIRTHDAY EVENTS ================= -->
+<h2 class="section-title">Birthday Events</h2>
+<div class="wrapper">
+    <button class="arrow left">&#8592;</button>
+    <button class="arrow right">&#8594;</button>
+    <div class="container">
+        <a href="kidsp.html" class="card-link">
+            <div class="card">
+                <img src="photos/kk1.jpg">
+                <h2>Kids Birthday Party</h2>
+                <p>Fun themes, games & balloon décor for children.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="teen-birthday.html" class="card-link">
+            <div class="card">
+                <img src="photos/kk2.jpg">
+                <h2>Teen / Tween Birthday Bash</h2>
+                <p>DJ, dance floor, photo booth & trendy décor.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="royal-birthday.html" class="card-link">
+            <div class="card">
+                <img src="photos/kk3.jpg">
+                <h2>Royal / Princess Birthday</h2>
+                <p>Luxury décor, floral arrangements & milestone celebration.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="adventure-birthday.html" class="card-link">
+            <div class="card">
+                <img src="photos/kk4.jpg">
+                <h2>Adventure / Activity Birthday</h2>
+                <p>Treasure hunts, DIY workshops & fun outdoor games.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="themed-birthday.html" class="card-link">
+            <div class="card">
+                <img src="photos/kk5.jpg">
+                <h2>Themed / Costume Birthday</h2>
+                <p>Superhero, fantasy & fun costume-themed party.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- ================= BABY SHOWER EVENTS ================= -->
+<h2 class="section-title">Baby Shower Events</h2>
+<div class="wrapper">
+    <button class="arrow left">&#8592;</button>
+    <button class="arrow right">&#8594;</button>
+    <div class="container">
+        <a href="baby1.html" class="card-link">
+            <div class="card">
+                <img src="photos/bb1.jpg">
+                <h2>Classic Baby Shower</h2>
+                <p>Elegant decorations, pastel themes & intimate gathering.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="baby2.html" class="card-link">
+            <div class="card">
+                <img src="photos/bb2.jpg">
+                <h2>Gender Reveal Party</h2>
+                <p>Fun reveals, balloons & themed decor for the big surprise.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="baby3r.html" class="card-link">
+            <div class="card">
+                <img src="photos/bb3.jpg">
+                <h2>Luxury Baby Shower</h2>
+                <p>High-end setup with florals, catering & photography.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="outdoor-babyshower.html" class="card-link">
+            <div class="card">
+                <img src="photos/bb4.jpg">
+                <h2>Outdoor Garden Baby Shower</h2>
+                <p>Fresh outdoor decor, games & cozy seating arrangements.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+        <a href="themed-babyshower.html" class="card-link">
+            <div class="card">
+                <img src="photos/bb5.jpg">
+                <h2>Themed Baby Shower</h2>
+                <p>Super cute themes like safari, fairytale, or nautical.</p>
+                <button class="view-btn">View Package</button>
+            </div>
+        </a>
+    </div>
+</div>
+
+
+<script>
+document.querySelectorAll(".wrapper").forEach(wrapper => {
+    const container = wrapper.querySelector(".container");
+    const left = wrapper.querySelector(".left");
+    const right = wrapper.querySelector(".right");
+
+    left.onclick = () => container.scrollBy({ left: -320, behavior: "smooth" });
+    right.onclick = () => container.scrollBy({ left: 320, behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>

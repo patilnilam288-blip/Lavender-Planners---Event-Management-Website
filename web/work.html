@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<title>Our Work - Lavender Planners</title>
+
+<style>
+   /* ===== GLOBAL ===== */
+body {
+    margin: 0;
+     font-family: "Montserrat", sans-serif;
+    background-image: url("photos/packes1.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ===== HEADER ===== */
+.header-box {
+    width: 90%;
+    margin: 40px auto 20px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffdde8, #f9c3d6);
+    font-size: 32px;
+    font-weight: 600;
+    color: #6a2d46;
+     font-family: "Playfair Display", serif;
+}
+
+/* ===== TABS ===== */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.tab {
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: #ffeef4;
+    cursor: pointer;
+    border: 2px solid #f3c6d3;
+    font-weight: 500;
+    transition: 0.3s;
+    color: #6a2d46;
+}
+
+.tab:hover,
+.tab.active {
+    background: #d48a9c;
+    color: white;
+}
+
+/* ===== SECTION ===== */
+.section {
+    width: 90%;
+    margin: auto;
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* ===== ROWS ===== */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 70px;
+    flex-wrap: wrap;
+}
+
+.row.reverse {
+    flex-direction: row-reverse;
+}
+
+.text-box {
+    width: 45%;
+    font-size: 18px;
+    color: #5a2d42;
+    line-height: 1.5;
+}
+
+/* ===== DROPDOWN (FIXED) ===== */
+.dropdown {
+    width: 220px;
+    text-align: center;
+    background: #ffeef4;
+    border: 2px solid #f3c6d3;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    font-weight: 500;
+    color: #6a2d46;
+    user-select: none;
+    transition: 0.3s;
+}
+
+.dropdown:hover {
+    background: #d48a9c;
+    color: #fff;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    background: #fff7f9;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    overflow: hidden;
+    z-index: 100;
+}
+
+/* Dropdown items */
+.dropdown-menu div {
+    padding: 14px;
+    background: #fff7f9;
+    color: #6a2d46;   /* ✅ FIXED */
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 1px solid #f1d4dd;
+    transition: 0.3s;
+}
+
+.dropdown-menu div:hover {
+    background: #d48a9c;
+    color: #ffffff;
+}
+
+.dropdown-menu div:last-child {
+    border-bottom: none;
+}
+
+/* ===== VIDEO BOX ===== */
+.video-box {
+    width: 400px;
+    height: 550px;
+    background: #ffeef4;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c58ba3;
+    font-size: 16px;
+    border: 2px dashed #e3b6c7;
+}
+
+.video-box video {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* ===== ZIGZAG SECTION ===== */
+.zigzag-section {
+    width: 100%;
+    padding: 50px 0;
+}
+
+.zigzag-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 60px;
+    padding: 0 40px;
+}
+
+.zigzag-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.zigzag-video video {
+    width: 450px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.zigzag-text {
+    max-width: 450px;
+}
+
+.zigzag-text h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #6a1b9a;
+}
+
+.zigzag-text p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* ===== BACK HOME BUTTON ===== */
+.back-home-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    background: rgba(255, 238, 244, 0.95);
+    border: 2px solid #f3c6d3;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    color: #6a2d46;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    z-index: 999;
+    transition: all 0.3s ease;
+}
+
+.back-home-btn:hover {
+    background: #d48a9c;
+    color: #fff;
+    transform: translateX(-4px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .row,
+    .row.reverse,
+    .zigzag-row,
+    .zigzag-row.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .text-box,
+    .video-box {
+        width: 100%;
+    }
+
+    .video-box {
+        height: 450px;
+        margin-top: 20px;
+    }
+
+    .zigzag-video video {
+        width: 100%;
+        height: auto;
+    }
+}
+
+
+
+</style>
+</head>
+
+<body>
+    <a href="index.html" class="back-home-btn">← Back to Home</a>
+
+<div class="header-box">
+    ✨ Our Work ✨
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="tabs">
+
+    <!-- Wedding Dropdown -->
+    <div class="dropdown" onclick="toggleDropdown(event,'wedMenu')">
+        Wedding Events ▼
+        <div class="dropdown-menu" id="wedMenu">
+            <div onclick="showSubSection(event,'engagement')">Engagement Ceremony</div>
+            <div onclick="showSubSection(event,'mehndi')">Mehndi Ceremony</div>
+            <div onclick="showSubSection(event,'haldi')">Haldi Ceremony</div>
+            <div onclick="showSubSection(event,'sangeet')">Sangeet Night</div>
+            <div onclick="showSubSection(event,'wedding')">Wedding Day</div>
+            <div onclick="showSubSection(event,'reception')">Reception</div>
+        </div>
+    </div>
+
+    <!-- Corporate -->
+    <div class="dropdown" onclick="toggleDropdown(event,'corpMenu')">
+        Corporate Events ▼
+        <div class="dropdown-menu" id="corpMenu">
+           <div onclick="showSubSection(event,'Annual')">Annual Day Decoration</div>
+          <div onclick="showSubSection(event,'Corporate')">Corporate Party Setup</div>
+          <div onclick="showSubSection(event,'Award')">Award Ceremony Decoration</div>
+            <div onclick="showSubSection(event,'Office')">Office Inauguration Décor</div>
+        </div>
+    </div>
+
+    <!-- Birthday Events Dropdown -->
+    <div class="dropdown" onclick="toggleDropdown(event,'birthdayMenu')">
+        Birthday Events ▼
+        <div class="dropdown-menu" id="birthdayMenu">
+            <div onclick="showSubSection(event,'classic-birthday')">Classic Birthday</div>
+            <div onclick="showSubSection(event,'kids-birthday')">Kids Birthday Themes</div>
+            <div onclick="showSubSection(event,'adult-birthday')">Adult Birthday Themes</div>
+            <div onclick="showSubSection(event,'premium-birthday')">Premium Birthday Themes</div>
+            <div onclick="showSubSection(event,'surprise-room')">Surprise Room Decoration</div>
+        </div>
+    </div>
+
+    <!-- Festival Decoration -->
+    <div class="dropdown" onclick="toggleDropdown(event,'festivalMenu')">
+        Festival Decoration ▼
+        <div class="dropdown-menu" id="festivalMenu">
+            <div onclick="showSubSection(event,'diwali')">Diwali Decoration</div>
+            <div onclick="showSubSection(event,'christmas')">Christmas Decoration</div>
+            <div onclick="showSubSection(event,'navratri')">Navratri Decoration</div>
+            <div onclick="showSubSection(event,'holi')">Holi Decoration</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- =========================
+     SECTIONS (must match IDs used above)
+     ========================= -->
+
+<!-- WEDDING (default visible) -->
+<div class="section active" id="wedding">
+    <!-- ROW 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Floral Decoration</h2>
+            <p>Floral wedding decoration brings a soft, romantic, and refreshing charm to the entire celebration. From the mandap to the entrance walkway, every corner is adorned with fresh blooms, pastel arrangements, and elegant flower arches. The natural fragrances, delicate petals, and vibrant colors create a dreamy atmosphere, making the wedding feel magical and timeless. Perfect for couples who love elegance, beauty, and nature-inspired décor.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 2 (Reverse) -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Royal / Traditional Decoration</h2>
+            <p>Royal or traditional wedding décor brings a grand, majestic feel inspired by palaces and Indian heritage. It includes rich fabrics like velvet, golden accents, chandeliers, carved furniture, and luxurious floral setups. This style creates a royal, king–queen vibe for the couple and adds timeless elegance to the celebration.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Vintage Decoration</h2>
+            <p>Vintage decoration uses old-world charm with elements like lanterns, candles, lace, pastel colors, antique frames, and rustic props. It gives a soft, classic, and cozy atmosphere—perfect for couples who love a retro, timeless look with a touch of nostalgia.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Indian Decoration</h2>
+            <p>Traditional Indian décor is full of bright colors, marigold flowers, rangolis, torans, diyas, and cultural patterns. It reflects Indian heritage and festive vibes, making the wedding feel vibrant, joyful, and full of tradition. Ideal for ceremonies rooted in culture and rituals.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding5.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- MEHNDI -->
+<div class="section" id="mehndi">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Floral Swing (Phoolon ki Jhoola) Theme</h2>
+            <p>A floral swing instantly becomes the most attractive spot at the event.
+Fresh flowers in pink, yellow, or white make the swing look beautiful.
+Soft drapes and greenery add elegance to the entire setup.
+Fairy lights around the swing create a dreamy effect.
+The bride can sit, pose, and enjoy special photo moments here.
+The setup feels refreshing and full of natural beauty.
+It works well for both indoor and outdoor Mehndi functions.
+The swing can be decorated with marigold, roses, or baby’s breath.
+This theme adds a soft, romantic touch to the ceremony.
+Overall, it becomes the highlight of the Mehndi décor.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Moroccan Lantern Theme</h2>
+            <p>The Moroccan Lantern Theme creates a royal and warm Mehndi atmosphere.
+Colorful lanterns glow beautifully, giving a soft and magical light.
+Rich fabrics with patterns add an exotic touch to the setup.
+Low seating arrangements make the place feel cozy and welcoming.
+Teal, gold, and maroon shades are mostly used for decoration.
+Wooden tables, candles, and lantern clusters enhance the charm.
+Hanging lanterns create a beautiful ceiling design.
+The atmosphere feels like a vibrant Moroccan festival.
+This theme is perfect for evening or night Mehndi functions.
+It gives a luxurious and unique experience to all guests.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Boho Mehndi Setup</h2>
+            <p>The Boho setup gives a cool, relaxed, and modern feel to the event.
+Macramé hangings and dreamcatchers create a stylish backdrop.
+Pastel colors and earthy tones make the décor look soothing.
+Floor seating with cushions and mats adds a cozy vibe.
+Fairy lights and lanterns make the theme sparkle softly.
+Wooden elements and plants enhance the natural look.
+The setup feels free-spirited, artsy, and very trendy.
+It is perfect for candid photos and relaxed celebrations.
+This theme suits outdoor lawns or rooftop venues very well.
+Boho décor makes the Mehndi feel peaceful yet fashionable.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Mirror Work & Rajasthani Theme</h2>
+            <p>This theme brings the colorful and festive spirit of Rajasthan.
+Mirror-work cushions and fabrics sparkle under the lights.
+Bright bandhani drapes add a traditional touch to the décor.
+Rajasthani umbrellas make the setup look lively and fun.
+Puppets and wooden carts create a cultural and creative look.
+The colors used are usually red, yellow, blue, and pink.
+Traditional props like dhols and pots add an extra charm.
+The atmosphere feels bright, energetic, and full of life.
+It is perfect for a traditional Mehndi celebration.
+This theme makes the event look rich in culture and beauty.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- ENGAGEMENT -->
+<div class="section" id="engagement">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Ring Ceremony Stage Decoration</h2>
+            <p>The ring ceremony stage is the main highlight of the engagement event.
+Elegant backdrop panels and pastel floral arrangements create a premium look.
+A stylish loveseat or couple sofa adds charm and comfort to the stage.
+Hanging flowers, drapes, and decorative frames enhance the aesthetic.
+Warm fairy lights and focused spotlights create a perfect photo ambiance.
+A neon name sign or couple initials add a personalized touch.
+Side floral panels make the stage look fuller and more luxurious.
+Matching carpets and flooring give the setup a clean finish.
+Every angle is designed for beautiful photography.
+Overall, the stage looks elegant, romantic, and picture-perfect.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Engagement Couple Entry Setup</h2>
+            <p>The couple entry setup is designed to create a grand and magical welcome.
+Floral runners or LED candles on the walkway make the path look dreamy.
+Cold pyros or spark fountains turn the entry moment cinematic.
+Light tunnels or drape tunnels create a royal entry feel.
+A welcome board or couple name signage adds a personalized touch.
+Flower shower or confetti blast enhances the celebration moment.
+Live music, dhol, or romantic songs build the perfect vibe.
+The entry arch is decorated with pastel florals or modern props.
+Walkway sides are filled with themed décor items for balance.
+The entire setup makes the couple feel like the stars of the event.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Floral Arch & Entrance Decoration</h2>
+            <p>The entrance is the first impression, so it is decorated beautifully.
+A floral arch is created using fresh or artificial flowers and greenery.
+Lanterns, candles, or fairy lights add a warm and welcoming glow.
+Elegant drapes and ribbons bring softness and texture to the décor.
+Side panels are decorated with floral bunches and theme props.
+A stylish welcome board displays the couple’s names or event title.
+Floral pillars or urns add height and grandeur to the entrance.
+LED lights or fairy lights make the entry shine at night.
+The color theme is followed carefully for a coordinated look.
+Overall, the entrance becomes a perfect photo spot for guests.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Cake Cutting / Celebration Zone Decor</h2>
+            <p>The cake-cutting zone is designed to look cute and celebratory.
+Backdrop panels, balloons, or floral walls create a modern look.
+The cake table is decorated with fabric, candles, and floral runners.
+Spotlights focus on the cake to make photos look bright and clear.
+Side décor includes lanterns, arches, or themed props for a fuller look.
+A neon “Happy Engagement” or couple name sign adds charm.
+Fairy lights or an LED curtain create a glowing background.
+Pastel or chrome balloons match the engagement theme colors.
+Rose petals or confetti décor add romance to the floor setup.
+The entire area is styled to make the cake moment memorable and cinematic.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- HALDI -->
+<div class="section" id="haldi">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Yellow Floral Marigold Theme</h2>
+            <p>The Yellow Floral Marigold Theme is a bright and traditional Haldi setup filled with marigold garlands and yellow décor. The backdrop is usually made with thick marigold strings, combined with banana leaves and brass pots to give an authentic Indian touch. Yellow drapes add warmth and create a lovely festive atmosphere. The seating area is decorated with floral cushions, and the entire space looks vibrant and photogenic. Simple rangoli designs at the entrance make the setup even more graceful. This theme is perfect for both indoor and outdoor ceremonies and gives a pure, joyful Haldi vibe.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Haldi Waterfall / Floral Shower Setup</h2>
+            <p>The Haldi Waterfall or Floral Shower Setup adds a magical twist to the ceremony with falling flower petals. A beautiful circular or semi-circular floral arch forms the backdrop, usually using yellow and white flowers for a soft, elegant look. The floral shower gently drops petals on the couple, creating a dreamy experience and stunning photographs. Soft cushions and cozy seating make the area comfortable, while the fresh floral arrangement adds charm to the space. This modern setup works best in open venues like lawns or terraces and gives the Haldi ceremony a luxurious and memorable feel.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Colorful Umbrella & Tassel Décor</h2>
+            <p>The Colorful Umbrella and Tassel Décor theme is filled with fun, brightness, and festive elements. Vibrant Rajasthani umbrellas hang above the stage or walkway, along with playful tassels and pom-poms. The backdrop becomes lively and perfect for candid photos. Colorful cushions and fabrics make the seating area cheerful and comfortable. This décor adds an energetic vibe to the Haldi ceremony and is ideal for fun-loving couples. The design works beautifully in outdoor garden setups, creating a youthful and joyful celebration atmosphere.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Boho Haldi Setup</h2>
+            <p>The Boho Haldi Setup focuses on soft, natural, and rustic décor that looks modern and elegant. Macramé hangings and wooden frames create a stylish boho backdrop, enhanced with sunflowers, pampas grass, and pastel florals. Jute rugs and earthy elements add warmth and charm to the setting. Floor seating with cozy cushions makes the setup feel relaxed and intimate. Dreamcatchers and boho props add extra aesthetic beauty. This theme works wonderfully for outdoor ceremonies and gives the Haldi a calm, classy, and picture-perfect vibe.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- SANGEET -->
+<div class="section" id="sangeet">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Bollywood Glam Theme</h2>
+            <p>A Bollywood Glam Sangeet theme brings a sparkling, star-studded look to the event. The décor features shimmering golden curtains, glittery stage setups, and film-inspired props like clapboards and film reels. Neon signs with Bollywood quotes add a fun and lively touch. LED backdrops flash vibrant colors, making the stage perfect for dance performances. Red-carpet walkways create a celebrity-like entry for guests. Disco balls and colorful spotlights enhance the energetic vibe. Photo booths styled as Bollywood posters give everyone a chance to pose like stars. Bright cushions, dramatic frames, and funky cutouts complete the setup. Overall, this theme creates a glamorous and upbeat atmosphere ideal for a fun-filled Sangeet night.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/sangeet1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Royal Rajasthani Theme</h2>
+            <p>A Royal Rajasthani Sangeet theme brings rich cultural beauty and traditional charm. The décor includes colorful drapes, intricate umbrella hangings, and vibrant fabric canopies. Traditional puppets and Rajasthani artwork add a festive touch to the venue. Jharokha frames and royal arches give the stage a majestic look. Brass lamps, marigold garlands, and lanterns enhance the warm, ethnic feel. Low seating arrangements with ethnic cushions create a cozy, regal vibe. Folk-inspired décor elements make the space look lively and traditional. The colors used are deep reds, yellows, blues, and golds. Together, these elements give the Sangeet a grand, palace-like atmosphere with a touch of royal elegance.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/sangeet2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Fairy Light & Crystal Theme</h2>
+            <p>A Fairy Light & Crystal theme creates a dreamy, elegant, and romantic Sangeet atmosphere. Soft fairy lights twinkle throughout the venue, giving everything a magical glow. The stage is decorated with crystal chandeliers and shimmery backdrops for a luxurious feel. Pastel flowers in pink, peach, and lavender add a delicate touch. Candle-lit pathways guide guests with a soft, warm light. Transparent drapes combined with crystal strings create a soft, floating effect. Seating areas are decorated with gentle lighting and pastel cushions. Photo corners sparkle with light curtains and crystal frames. The entire setup feels calm, classy, and ethereal. This theme is perfect for couples who want a soft, elegant, and visually stunning Sangeet night.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/sangeet3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Boho Musical Theme</h2>
+            <p>A Boho Musical Sangeet theme brings a refreshing mix of creativity, comfort, and music. Dreamcatchers and macramé hangings set a relaxed bohemian tone. Pampas grass, wooden backdrops, and rustic décor give the space a natural, earthy feel. Musical props like guitars, dhols, and speakers highlight the musical essence of the event. Soft glow lamps and lanterns create a cozy, warm ambiance. Floor seating with colorful cushions adds a casual yet stylish touch. Patterned rugs and boho fabrics enhance the laid-back aesthetic. Fairy lights draped around wooden frames add sparkle without losing the boho vibe. The setup encourages comfort, fun, and artistic expression. Overall, this theme is perfect for a chill, stylish, music-filled Sangeet celebration.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/sangeet4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- RECEPTION -->
+<div class="section" id="reception">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Royal Grand Stage Theme</h2>
+            <p>The Royal Grand Stage theme brings a majestic and luxurious atmosphere to the reception. It uses rich velvet drapes, golden pillars, and ornate frames to create a palace-inspired backdrop. A large floral wall filled with roses, orchids, or lilies becomes the centerpiece, adding both color and elegance. Crystal chandeliers hanging above the stage give a sparkling royal glow. Soft spotlighting highlights the couple beautifully without overpowering the setup. The seating is usually a royal sofa with carved gold detailing and velvet upholstery. Additional décor like candle stands, mirror frames, and lanterns enhance the regal ambiance. Warm colors like red, wine, gold, and ivory work best for this theme. Overall, it delivers a grand, royal, and opulent feel perfect for a lavish reception.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/rec1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Pastel Floral Garden Theme</h2>
+            <p>The Pastel Floral Garden theme creates a soft, dreamy, and romantic atmosphere using fresh pastel-colored flowers. Shades like pink, peach, lavender, and mint dominate the décor, giving a delicate and soothing look. Floral arches, greenery walls, and flowy fabric drapes transform the stage into a beautiful garden scene. Fairy lights woven through the flowers add a magical sparkle. Wooden or white frames are used to enhance the garden vibe while keeping the setup light and elegant. The couple seating is usually a white or pastel-toned sofa with floral detailing. Pathways lined with tiny lanterns and fresh petals create a charming entrance. This theme is ideal for evening receptions where soft lighting enhances the pastel palette. Overall, it brings a refreshing, modern, and romantic feel to the celebration.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/rec2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Modern LED & Glass Theme</h2>
+            <p>The Modern LED & Glass theme is perfect for couples who prefer a sleek, stylish, and contemporary reception setup. LED panels form digital backgrounds that can display animations, couple names, patterns, or romantic visuals. Glass structures, acrylic panels, and geometric shapes add a futuristic touch to the stage. Cool-toned lighting such as blue, purple, or white enhances the modern look. Chrome décor pieces, metallic vases, and reflective flooring make the setup look glossy and dramatic. Minimalistic floral arrangements or spotlight florals keep the décor clean and sharp. The couple seating is often a modern white or metallic sofa paired with LED strips or neon edges. This theme works especially well for indoor banquet receptions with high-tech lighting. Overall, it gives a bold, glamorous, and ultra-modern vibe.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/rec3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>White & Gold Classic Elegance Theme</h2>
+            <p>The White & Gold Classic Elegance theme offers a timeless and luxurious feel that never goes out of style. The décor uses pure white flowers such as orchids, roses, or hydrangeas combined with golden frames, stands, and decorative accents. White drapes create a soft, calm background while gold details add richness and sophistication. Candle stands, floating candles, and warm fairy lights enhance the serene beauty of this theme. The couple seating typically includes a white velvet sofa with gold trimming. Golden arches, floral rings, or symmetrical frames add structure and depth to the backdrop. This theme is perfect for couples who prefer a clean, classy, and minimal yet royal look. It brings peace, elegance, and luxury to the reception night with its simple, refined charm.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/rec4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+</div>
+
+<!-- corporate (default visible) -->
+<div class="section active" id="Annual">
+    <!-- ROW 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Traditional Annual Day Decoration</h2>
+            <p>Traditional annual day decoration highlights cultural values and heritage.
+It uses bright colors, flowers, rangoli, and traditional fabrics.
+Decorative elements like diyas and ethnic patterns enhance the stage look.
+This type of decoration creates a festive and joyful atmosphere.
+It is suitable for cultural programs and classical performances.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/v1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 2 (Reverse) -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Formal & Elegant Annual Day Decoration</h2>
+            <p>Formal and elegant decoration focuses on simplicity and professionalism.
+It uses soft colors such as white, beige, gold, or navy blue.
+Minimal floral arrangements and neat draping are used for decoration.
+Soft lighting adds a calm and classy appearance.
+This style is ideal for award ceremonies and formal events.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/v2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Modern / LED Annual Day Decoration</h2>
+            <p>Modern or LED decoration gives a stylish and contemporary look to the event.
+It uses LED screens, digital backdrops, and advanced lighting effects.
+Bright visuals make the stage more attractive and dynamic.
+This decoration is best for presentations, performances, and launches.
+It creates an energetic and professional environment.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/v3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    
+</div>
+
+<!-- MEHNDI -->
+<div class="section" id="Corporate">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Corporate Branding Setup</h2>
+            <p>This setup focuses on the company’s identity and brand image.
+It includes logo backdrops, brand-color décor, standees, and a branded entry.
+The stage and welcome desk are designed in a clean and professional manner.
+This type is ideal for corporate parties and annual celebrations.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/v4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Formal & Elegant Setup</h2>
+            <p>This setup focuses on the company’s identity and brand image.
+It includes logo backdrops, brand-color décor, standees, and a branded entry.
+The stage and welcome desk are designed in a clean and professional manner.
+This type is ideal for corporate parties and annual celebrations.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/v5.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Modern / LED Setup</h2>
+            <p>Modern setup uses LED screens, digital backdrops, and stage lighting.
+Visual effects and spotlights make the event lively and engaging.
+It creates a contemporary and energetic environment.
+This setup works well for entertainment and presentations.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/v6.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    
+</div>
+
+<!-- ENGAGEMENT -->
+<div class="section" id="Award">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Engagement Stage Setup</h2>
+            <p>Elegant ring ceremony stage with flowers, lights, and pastel décor.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Ring Exchange Moments</h2>
+            <p>Beautifully captured ring exchange with romantic lighting.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Engagement Couple Entry</h2>
+            <p>Grand entry setup with LED lights, fog effects, and walkways.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Engagement Photoshoot Décor</h2>
+            <p>Backdrop designed for couple photography with floral frames.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- HALDI -->
+<div class="section" id="Office">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Decoration</h2>
+            <p>Yellow marigold décor that brings warmth and festive haldi vibes.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Flower Shower Setup</h2>
+            <p>Beautiful floral canopy and shower stage for perfect haldi rituals.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Ritual Area</h2>
+            <p>Traditional décor with yellow drapes, pots, and floral arrangements.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Haldi Moments</h2>
+            <p>Candid and joyful haldi celebration with family and friends.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+
+<!-- birthday (default visible) -->
+<div class="section active" id="classic-birthday">
+    <!-- ROW 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Floral Decoration</h2>
+            <p>Floral wedding decoration brings a soft, romantic, and refreshing charm to the entire celebration. From the mandap to the entrance walkway, every corner is adorned with fresh blooms, pastel arrangements, and elegant flower arches. The natural fragrances, delicate petals, and vibrant colors create a dreamy atmosphere, making the wedding feel magical and timeless. Perfect for couples who love elegance, beauty, and nature-inspired décor.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 2 (Reverse) -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Royal / Traditional Decoration</h2>
+            <p>Royal or traditional wedding décor brings a grand, majestic feel inspired by palaces and Indian heritage. It includes rich fabrics like velvet, golden accents, chandeliers, carved furniture, and luxurious floral setups. This style creates a royal, king–queen vibe for the couple and adds timeless elegance to the celebration.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Vintage Decoration</h2>
+            <p>Vintage decoration uses old-world charm with elements like lanterns, candles, lace, pastel colors, antique frames, and rustic props. It gives a soft, classic, and cozy atmosphere—perfect for couples who love a retro, timeless look with a touch of nostalgia.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Indian Decoration</h2>
+            <p>Traditional Indian décor is full of bright colors, marigold flowers, rangolis, torans, diyas, and cultural patterns. It reflects Indian heritage and festive vibes, making the wedding feel vibrant, joyful, and full of tradition. Ideal for ceremonies rooted in culture and rituals.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- kids-birthday -->
+<div class="section" id="kids-birthday">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Mehndi Decoration</h2>
+            <p>Beautiful mehndi seating setups with vibrant colors and floral décor.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Floral Mehndi Stage</h2>
+            <p>Fresh flowers, drapes, and artistic patterns for a perfect mehndi theme.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Colorful Backdrops</h2>
+            <p>Boho-style décor with cushions, umbrellas, and vibrant curtains.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Mehndi Celebration Moments</h2>
+            <p>Fun-filled mehndi vibes with music, colors, and family celebrations.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- adult-birthday -->
+<div class="section" id="adult-birthday">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Engagement Stage Setup</h2>
+            <p>Elegant ring ceremony stage with flowers, lights, and pastel décor.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Ring Exchange Moments</h2>
+            <p>Beautifully captured ring exchange with romantic lighting.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Engagement Couple Entry</h2>
+            <p>Grand entry setup with LED lights, fog effects, and walkways.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Engagement Photoshoot Décor</h2>
+            <p>Backdrop designed for couple photography with floral frames.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- premium-birthday -->
+<div class="section" id="premium-birthday">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Decoration</h2>
+            <p>Yellow marigold décor that brings warmth and festive haldi vibes.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Flower Shower Setup</h2>
+            <p>Beautiful floral canopy and shower stage for perfect haldi rituals.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Ritual Area</h2>
+            <p>Traditional décor with yellow drapes, pots, and floral arrangements.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Haldi Moments</h2>
+            <p>Candid and joyful haldi celebration with family and friends.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- surprise-room -->
+<div class="section" id="surprise-room">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Decoration</h2>
+            <p>Yellow marigold décor that brings warmth and festive haldi vibes.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Flower Shower Setup</h2>
+            <p>Beautiful floral canopy and shower stage for perfect haldi rituals.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Ritual Area</h2>
+            <p>Traditional décor with yellow drapes, pots, and floral arrangements.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Haldi Moments</h2>
+            <p>Candid and joyful haldi celebration with family and friends.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+
+<!-- festival (default visible) -->
+<div class="section active" id="diwali">
+    <!-- ROW 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Floral Decoration</h2>
+            <p>Floral wedding decoration brings a soft, romantic, and refreshing charm to the entire celebration. From the mandap to the entrance walkway, every corner is adorned with fresh blooms, pastel arrangements, and elegant flower arches. The natural fragrances, delicate petals, and vibrant colors create a dreamy atmosphere, making the wedding feel magical and timeless. Perfect for couples who love elegance, beauty, and nature-inspired décor.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 2 (Reverse) -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Royal / Traditional Decoration</h2>
+            <p>Royal or traditional wedding décor brings a grand, majestic feel inspired by palaces and Indian heritage. It includes rich fabrics like velvet, golden accents, chandeliers, carved furniture, and luxurious floral setups. This style creates a royal, king–queen vibe for the couple and adds timeless elegance to the celebration.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Vintage Decoration</h2>
+            <p>Vintage decoration uses old-world charm with elements like lanterns, candles, lace, pastel colors, antique frames, and rustic props. It gives a soft, classic, and cozy atmosphere—perfect for couples who love a retro, timeless look with a touch of nostalgia.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- ROW 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Indian Decoration</h2>
+            <p>Traditional Indian décor is full of bright colors, marigold flowers, rangolis, torans, diyas, and cultural patterns. It reflects Indian heritage and festive vibes, making the wedding feel vibrant, joyful, and full of tradition. Ideal for ceremonies rooted in culture and rituals.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/wedding4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- christmas -->
+<div class="section" id="christmas">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Mehndi Decoration</h2>
+            <p>Beautiful mehndi seating setups with vibrant colors and floral décor.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Floral Mehndi Stage</h2>
+            <p>Fresh flowers, drapes, and artistic patterns for a perfect mehndi theme.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Colorful Backdrops</h2>
+            <p>Boho-style décor with cushions, umbrellas, and vibrant curtains.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Mehndi Celebration Moments</h2>
+            <p>Fun-filled mehndi vibes with music, colors, and family celebrations.</p>
+        </div>
+
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/mehndi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- navratri -->
+<div class="section" id="navratri">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Engagement Stage Setup</h2>
+            <p>Elegant ring ceremony stage with flowers, lights, and pastel décor.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Ring Exchange Moments</h2>
+            <p>Beautifully captured ring exchange with romantic lighting.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Engagement Couple Entry</h2>
+            <p>Grand entry setup with LED lights, fog effects, and walkways.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Engagement Photoshoot Décor</h2>
+            <p>Backdrop designed for couple photography with floral frames.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/eng4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+<!-- Holi -->
+<div class="section" id="Holi">
+    <!-- Row 1 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Decoration</h2>
+            <p>Yellow marigold décor that brings warmth and festive haldi vibes.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi1.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Flower Shower Setup</h2>
+            <p>Beautiful floral canopy and shower stage for perfect haldi rituals.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi2.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="row">
+        <div class="text-box">
+            <h2>Haldi Ritual Area</h2>
+            <p>Traditional décor with yellow drapes, pots, and floral arrangements.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi3.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="row reverse">
+        <div class="text-box">
+            <h2>Traditional Haldi Moments</h2>
+            <p>Candid and joyful haldi celebration with family and friends.</p>
+        </div>
+        <div class="video-box">
+            <video controls muted autoplay loop>
+                <source src="videos/haldi4.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+</div>
+
+
+
+
+ 
+
+   
+<script>
+    // Close dropdowns if click outside
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.style.display = 'none');
+    });
+
+    function toggleDropdown(evt, id) {
+        evt.stopPropagation();
+        // close others
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu.id !== id) menu.style.display = 'none';
+        });
+        const menu = document.getElementById(id);
+        menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function showSubSection(evt, sectionId) {
+        evt.stopPropagation();
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        // Show requested section (if exists)
+        const target = document.getElementById(sectionId);
+        if (target) {
+            target.classList.add('active');
+            // scroll to top of that section (optional)
+            window.scrollTo({ top: target.offsetTop - 20, behavior: 'smooth' });
+        } else {
+            console.warn('Section not found:', sectionId);
+        }
+        // close dropdowns
+        document.querySelectorAll('.dropdown-menu').forEach(m => m.style.display = 'none');
+    }
+
+    // Optional: show wedding by default on load
+    document.addEventListener('DOMContentLoaded', function(){
+        // ensure only wedding active at start
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        const defaultSec = document.getElementById('wedding');
+        if (defaultSec) defaultSec.classList.add('active');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Corporate Party / Annual Party</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#f3e5f5,#fff6d1);margin:0;padding:30px}
+h1{text-align:center;font-size:38px;color:#6a1b9a;margin-bottom:30px}
+.container{display:flex;flex-wrap:wrap;gap:25px;justify-content:center}
+.card{width:300px;background:#fff;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.15);text-align:center;overflow:hidden}
+.card img{width:300px;height:200px;object-fit:cover}
+.price{color:#e53935;font-weight:600}
+button{background:#ff5f5f;border:none;padding:10px 20px;color:#fff;border-radius:6px;cursor:pointer}
+.back-btn{position:fixed;top:20px;left:20px;background:#444;color:#fff;padding:10px 20px;text-decoration:none;border-radius:6px}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="packages.html">⬅ Back</a>
+<h1>🎉 Corporate Party / Annual Party</h1>
+
+<div class="container">
+<div class="card"><img src="photos/party1.jpg"><h3>Theme Decoration</h3><div class="price">₹18,000+</div><button onclick="toggleSelect('Theme Decoration',18000,this)">Select</button></div>
+<div class="card"><img src="photos/party2.jpg"><h3>DJ & Live Entertainment</h3><div class="price">₹20,000+</div><button onclick="toggleSelect('DJ & Live Entertainment',20000,this)">Select</button></div>
+<div class="card"><img src="photos/party3.jpg"><h3>Catering & Bar Setup</h3><div class="price">₹700 / plate</div><button onclick="toggleSelect('Catering & Bar Setup',700,this)">Select</button></div>
+<div class="card"><img src="photos/party4.jpg"><h3>Lighting & Dance Floor</h3><div class="price">₹12,000+</div><button onclick="toggleSelect('Lighting & Dance Floor',12000,this)">Select</button></div>
+<div class="card"><img src="photos/party5.jpg"><h3>Photography & Videography</h3><div class="price">₹15,000+</div><button onclick="toggleSelect('Photography & Videography',15000,this)">Select</button></div>
+</div>
+
+<script>
+let selectedServices=[],totalAmount=0;
+function toggleSelect(n,p,b){
+p=parseInt(p);
+if(b.classList.contains("selected")){
+b.classList.remove("selected");b.innerText="Select";b.style.background="#ff5f5f";
+selectedServices=selectedServices.filter(s=>s.name!==n);totalAmount-=p;
+}else{
+b.classList.add("selected");b.innerText="Selected";b.style.background="green";
+selectedServices.push({name:n,price:p});totalAmount+=p;
+}}
+function proceedToForm(){
+localStorage.setItem("selectedServices",JSON.stringify(selectedServices));
+localStorage.setItem("totalAmount",totalAmount);
+localStorage.setItem("eventName","Corporate Party / Annual Party");
+window.location.href="client.html";
+}
+</script>
+
+<div style="text-align:center;margin:40px">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+
+</body>
+</html>

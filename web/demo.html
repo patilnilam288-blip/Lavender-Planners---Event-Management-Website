@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+<title>Booking Summary</title>
+
+<style>
+body{
+    font-family:"Segoe UI", sans-serif;
+    background:#f6efe7;
+    margin:0;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.summary-card{
+    width:800px;
+    background:white;
+    padding:40px;
+    border-radius:8px;
+    box-shadow:0 0 25px rgba(0,0,0,0.15);
+}
+
+.success{
+    text-align:center;
+    color:green;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+h1{
+    text-align:center;
+    color:#c2185b;
+    margin-bottom:30px;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:bold;
+    margin-top:25px;
+    border-bottom:1px solid #ccc;
+    padding-bottom:5px;
+}
+
+.detail{
+    margin:10px 0;
+    font-size:16px;
+}
+
+.label{
+    font-weight:bold;
+    display:inline-block;
+    width:120px;
+}
+
+.services-box{
+    white-space:pre-line;
+    margin-top:10px;
+}
+
+.total{
+    text-align:right;
+    font-size:20px;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.signature-section{
+    text-align:center;
+    margin-top:40px;
+    border-top:1px solid #ccc;
+    padding-top:20px;
+}
+
+.signature-section img{
+    width:200px;
+    margin-top:15px;
+}
+
+.button-group{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.print-btn{
+    background:#4CAF50;
+    color:white;
+}
+
+.home-btn{
+    background:#c2185b;
+    color:white;
+}
+
+button:hover{
+    opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="summary-card">
+
+<div class="success">✔ Booking Successful</div>
+<h1>Booking Summary</h1>
+
+<div class="section-title">Client Details</div>
+
+<div class="detail"><span class="label">Booking ID:</span> <span id="bookingId"></span></div>
+<div class="detail"><span class="label">Name:</span> <span id="name"></span></div>
+<div class="detail"><span class="label">Phone:</span> <span id="phone"></span></div>
+<div class="detail"><span class="label">Email:</span> <span id="email"></span></div>
+<div class="detail"><span class="label">Event:</span> <span id="event"></span></div>
+<div class="detail"><span class="label">Date:</span> <span id="date"></span></div>
+<div class="detail"><span class="label">Venue:</span> <span id="venue"></span></div>
+
+<div class="section-title">Selected Services</div>
+<div class="services-box" id="services"></div>
+
+<div class="total">Total: <span id="total"></span></div>
+
+<div class="signature-section">
+    <h3>Company Signature</h3>
+    <img src="photos/sign.png" alt="Lavender Planners Signature">
+    <div style="font-weight:bold; margin-top:10px;">LAVENDER PLANNERS</div>
+</div>
+
+<div style="text-align:center; margin-top:30px;">
+    <button onclick="goToPayment()" 
+        style="padding:12px 30px;
+               background:#c2185b;
+               color:white;
+               border:none;
+               border-radius:6px;
+               font-size:16px;
+               cursor:pointer;">
+        Proceed to Pay
+    </button>
+</div>
+
+</div>
+
+<script>
+
+// Auto Booking ID
+let lastId = localStorage.getItem("lastBookingId") || 100;
+lastId++;
+localStorage.setItem("lastBookingId", lastId);
+document.getElementById("bookingId").innerText = "A" + lastId;
+
+// Client Data
+document.getElementById("name").innerText = localStorage.getItem("clientName") || "";
+document.getElementById("phone").innerText = localStorage.getItem("phone") || "";
+document.getElementById("email").innerText = localStorage.getItem("email") || "";
+document.getElementById("event").innerText = localStorage.getItem("eventName") || "";
+document.getElementById("date").innerText = localStorage.getItem("eventDate") || "";
+document.getElementById("venue").innerText = localStorage.getItem("eventVenue") || "";
+
+// Services
+const services = JSON.parse(localStorage.getItem("selectedServices")) || [];
+
+let servicesText = "";
+let total = 0;
+
+services.forEach(s=>{
+    servicesText += s.name + " (₹" + s.price + ")\n";
+    total += parseInt(s.price);
+});
+
+document.getElementById("services").innerText = servicesText;
+document.getElementById("total").innerText = "₹ " + total.toLocaleString("en-IN");
+function goToPayment(){
+    window.location.href = "payment.html";
+}
+
+</script>
+
+</body>
+</html>

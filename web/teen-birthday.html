@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teen / Tween Birthday Bash</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    padding:30px;
+    background:linear-gradient(135deg,#ede7f6,#fffde7);
+}
+h1{
+    text-align:center;
+    font-size:38px;
+    color:#512da8;
+    margin-bottom:35px;
+}
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+.service-card{
+    width:300px;
+    background:white;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    overflow:hidden;
+    text-align:center;
+    transition:0.3s;
+}
+.service-card:hover{ transform:translateY(-10px); }
+.service-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+.service-card h3{
+    margin:12px 0 6px;
+    font-size:20px;
+}
+.price{
+    font-weight:600;
+    color:#e53935;
+    margin-bottom:10px;
+}
+button{
+    background:#7e57c2;
+    border:none;
+    padding:10px 22px;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}
+.selected{ background:green !important; }
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#444;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<a href="packages.html" class="back-btn">⬅ Back</a>
+<h1>🎧 Teen / Tween Birthday Bash Services</h1>
+
+<div class="container">
+
+<div class="service-card"><img src="photos/teen1.jpg"><h3>DJ & Dance Floor</h3><div class="price">₹10,000 – ₹40,000</div><button onclick="toggleSelect('DJ & Dance Floor',10000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen2.jpg"><h3>LED / Neon Decoration</h3><div class="price">₹6,000 – ₹25,000</div><button onclick="toggleSelect('LED / Neon Decoration',6000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen3.jpg"><h3>Themed Backdrop</h3><div class="price">₹5,000 – ₹20,000</div><button onclick="toggleSelect('Themed Backdrop',5000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen4.jpg"><h3>Photo Booth & Reels</h3><div class="price">₹5,000 – ₹18,000</div><button onclick="toggleSelect('Photo Booth & Reels',5000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen5.jpg"><h3>Games & Challenges</h3><div class="price">₹3,000 – ₹10,000</div><button onclick="toggleSelect('Games & Challenges',3000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen6.jpg"><h3>Mocktail Counter</h3><div class="price">₹4,000 – ₹15,000</div><button onclick="toggleSelect('Mocktail Counter',4000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen7.jpg"><h3>Designer Cake</h3><div class="price">₹3,000 – ₹12,000</div><button onclick="toggleSelect('Designer Cake',3000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen8.jpg"><h3>Live Entertainment</h3><div class="price">₹8,000 – ₹30,000</div><button onclick="toggleSelect('Live Entertainment',8000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen9.jpg"><h3>Photography</h3><div class="price">₹7,000 – ₹30,000</div><button onclick="toggleSelect('Photography',7000,this)">Select</button></div>
+
+<div class="service-card"><img src="photos/teen10.jpg"><h3>Return Gifts</h3><div class="price">₹4,000 – ₹18,000</div><button onclick="toggleSelect('Return Gifts',4000,this)">Select</button></div>
+
+</div>
+
+<script>
+let selectedServices=[], totalAmount=0;
+function toggleSelect(name,price,btn){
+ price=parseInt(price);
+ if(btn.classList.contains("selected")){
+  btn.classList.remove("selected"); btn.innerText="Select";
+  selectedServices=selectedServices.filter(s=>s.name!==name);
+  totalAmount-=price;
+ } else {
+  btn.classList.add("selected"); btn.innerText="Selected";
+  selectedServices.push({name,price}); totalAmount+=price;
+ }
+}
+function proceedToForm(){
+ localStorage.setItem("eventName","Teen / Tween Birthday Bash");
+ localStorage.setItem("selectedServices",JSON.stringify(selectedServices));
+ localStorage.setItem("totalAmount",totalAmount);
+ window.location.href="client.html";
+}
+</script>
+
+<div style="text-align:center;margin:40px;">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+
+</body>
+</html>

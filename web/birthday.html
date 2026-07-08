@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Celebration - Lavender Planners</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #fdf6ff, #f9ecff);
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    /* Glass effect background */
+    background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(245,230,255,0.85));
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(155, 89, 255, 0.15);
+    border-radius: 15px;
+}
+
+    /* Background image + glass effect */
+    background: 
+        linear-gradient(135deg, rgba(255,255,255,0.85), rgba(245,230,255,0.85)),
+        url('photos/header-bg.jpg');
+    background-size: cover;
+    background-position: center;
+
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 30px rgba(155, 89, 255, 0.15);
+    border-bottom: 2px solid rgba(199, 125, 255, 0.3);
+}
+
+    .header img {
+    height: 65px;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2));
+}
+
+.header img:hover {
+    transform: scale(1.08) rotate(-1deg);
+}
+
+  /* Back Button */
+.back-btn {
+    padding: 12px 26px;
+    background: linear-gradient(135deg, #b074ff, #8a2be2);
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 6px 20px rgba(138, 43, 226, 0.45);
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(138, 43, 226, 0.65);
+}
+    /* HERO SECTION */
+    .hero {
+            text-align: center;
+    padding: 90px 20px 70px;
+    position: relative;
+
+    background-image: url('photos/pp1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: #4b1c71;
+
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255,255,255,0.6);
+    }
+
+    .hero * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 64px;
+        color: #9d4edd;
+        text-shadow: 0 4px 15px rgba(157,78,221,0.4);
+        animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: #5a189a;
+        font-weight: 500;
+        margin-top: 5px;
+        animation: fadeInUp 1.2s ease;
+    }
+
+    /* FLOATING BALLOONS */
+    .balloon {
+        position: absolute;
+        width: 50px;
+        opacity: 0.5;
+        animation: float 6s infinite ease-in-out;
+    }
+
+    .balloon1 { left: 5%; top: 20%; animation-delay: 0s; }
+    .balloon2 { right: 8%; top: 30%; animation-delay: 2s; }
+
+    /* CATEGORIES */
+    .categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        padding: 60px 50px;
+    }
+
+    .cat-box {
+        background: white;
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: 0.4s ease;
+        position: relative;
+    }
+
+    .cat-box::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(199,125,255,0.15), rgba(255,255,255,0.2));
+        opacity: 0;
+        transition: 0.4s ease;
+    }
+
+    .cat-box:hover::before {
+        opacity: 1;
+    }
+
+    .cat-box:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .cat-box img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+    .cat-box h3 {
+        text-align: center;
+        padding: 18px;
+        font-size: 20px;
+        color: #7b2cbf;
+        font-weight: 600;
+        font-family: 'Playfair Display', serif;
+        letter-spacing: 0.5px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInDown {
+        from {opacity: 0; transform: translateY(-30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+        from {opacity: 0; transform: translateY(30px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+    .circle-gallery {
+    position: relative;
+    width: 520px;   /* increased */
+    height: 520px;  /* increased */
+    margin: 50px auto 0;
+}
+
+.circle-img {
+       width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    animation: float 4s ease-in-out infinite;
+
+    /* ✨ hover smoothness */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+.circle-img:hover {
+    transform: scale(1.18) translateY(-8px);
+    box-shadow: 
+        0 15px 35px rgba(157, 78, 221, 0.45),
+        0 0 0 6px rgba(199, 125, 255, 0.25);
+    z-index: 10;
+}
+
+/* Position 6 images in a circle */
+.img1 { top: 0; left: 195px; }
+.img2 { top: 90px; right: 0; }
+.img3 { bottom: 90px; right: 0; }
+.img4 { bottom: 0; left: 195px; }
+.img5 { top: 90px; left: 0; }
+.img6 { bottom: 90px; left: 0; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+/* LOGO CONTAINER */
+/* Logo container */
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Rounded white box around logo */
+.logo-img {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(155, 89, 255, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.logo-img img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.logo-img:hover {
+    transform: scale(1.1) rotate(-1deg);
+}
+
+/* Brand text */
+.brand-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 36px;
+    color: #9d4edd;
+    text-shadow: 0 3px 12px rgba(157, 78, 221, 0.3);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-box">
+        <div class="logo-img">
+            <img src="photos/pic9.jpg" alt="Logo">
+        </div>
+        <h2 class="brand-name">Lavender Planners</h2>
+    </div>
+
+    <a href="events.html" class="back-btn">← Back to Events</a>
+</div>
+   
+
+<!-- HERO SECTION -->
+<section class="hero">
+    
+
+    <h1>Birthday Celebration</h1>
+    <p>Creating magical moments filled with joy, beauty and unforgettable memories ✨</p>
+    <div class="circle-gallery">
+    <img src="photos/b1.jpg" class="circle-img img1">
+    <img src="photos/b2.jpg" class="circle-img img2">
+    <img src="photos/b3.jpg" class="circle-img img3">
+    <img src="photos/b4.jpg" class="circle-img img4">
+    <img src="photos/pp2.jpg" class="circle-img img5">
+    <img src="photos/pp3.jpg" class="circle-img img6">
+</div>
+    
+
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+    <div class="cat-box">
+        <img src="photos/b1.jpg" />
+        <h3>Theme Decoration</h3>
+    </div>
+
+    <div class="cat-box">
+        <img src="photos/b2.jpg" />
+        <h3>Cake Arrangement</h3>
+    </div>
+
+    <div class="cat-box">
+        <img src="photos/b3.jpg" />
+        <h3>Photo Booth</h3>
+    </div>
+
+    <div class="cat-box">
+        <img src="photos/b4.jpg" />
+        <h3>Balloon Decoration</h3>
+    </div>
+</div>
+
+</body>
+</html>

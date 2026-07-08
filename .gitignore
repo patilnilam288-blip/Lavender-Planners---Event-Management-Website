@@ -1,0 +1,9 @@
+build/ 
+dist/ 
+nbproject/private/ 
+*.class 
+web/videos/
+build/
+dist/
+nbproject/private/
+*.class

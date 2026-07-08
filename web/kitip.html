@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corporate Party</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 300px;
+            background: url('photos/corporate-hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            background-color: rgba(0,0,0,0.4);
+            padding: 20px 40px;
+            border-radius: 10px;
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .packages-section h2 {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .packages-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            width: 300px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .package-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .package-card h3 {
+            font-size: 22px;
+            margin: 20px 0;
+            color: #2e6da4; /* Corporate theme color */
+        }
+
+        @media(max-width: 1000px) {
+            .packages-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .package-card {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-section">
+    <h1>Corporate Party</h1>
+</div>
+
+<section class="packages-section">
+    
+    <div class="packages-container">
+
+        <!-- silver Package -->
+        <div class="package-card" onclick="packageClicked('Silver')">
+            <img src="photos/corporate-bronze.jpg" alt="Silver Package">
+            <h3>Silver PACKAGE</h3>
+        </div>
+
+        <!-- Gold Package -->
+        <div class="package-card" onclick="packageClicked('Gold')">
+            <img src="photos/corporate-silver.jpg" alt="Gold Package">
+            <h3>Gold PACKAGE</h3>
+        </div>
+
+        <!-- Gold Package -->
+        <div class="package-card" onclick="packageClicked('Platinum')">
+            <img src="photos/corporate-gold.jpg" alt="Platinum  Package">
+            <h3>Platinum PACKAGE</h3>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function packageClicked(packageName) {
+        // Redirect to specific page for each package
+        if(packageName === "Silver") {
+            window.location.href = "corporatesilver.html";
+        } else if(packageName === "Gold") {
+            window.location.href = "corporategold.html";
+        } else if(packageName === "Platinum") {
+            window.location.href = "corporateplatinum.html";
+        }
+    }
+</script>
+
+</body>
+</html>

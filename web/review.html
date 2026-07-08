@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lavender Planners - Customer Reviews</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#f3eadc;
+    font-family:Montserrat,sans-serif;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+    padding:30px 20px;
+    background:#f6eadc;      /* remove shadow */
+}
+
+.header img{
+    width:120px;   /* make logo bigger */
+    height:auto;
+}
+
+.header h1{
+    font-family: Playfair Display, serif;
+    color:#6b4b2a;
+    margin:0;
+}
+
+
+/* TESTIMONIAL */
+.testimonial-wrapper{
+    max-width:1000px;
+    margin:40px auto;
+    display:flex;
+    gap:40px;
+    align-items:center;
+    padding:20px;
+}
+
+/* LEFT CARD */
+.media-card{
+    background:#fff;
+    border-radius:20px;
+    padding:15px;
+    width:350px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.media-card img, .media-card video{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.caption{
+    text-align:center;
+    font-weight:600;
+    margin-top:10px;
+}
+
+/* RIGHT CONTENT */
+.testimonial-content{
+    max-width:500px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile img{
+    width:130px;
+    height:160px;
+    border-radius:50%;
+    border:4px solid #b38b4d;
+    object-fit:cover;
+    object-position:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.profile-info h3{
+    margin:0;
+    font-family:Playfair Display, serif;
+}
+
+.profile-info span{
+    font-size:13px;
+    color:#555;
+}
+
+.review-text{
+    font-family:Playfair Display, serif;
+    font-size:22px;
+    line-height:1.4;
+    margin:20px 0;
+    color:#4b3a1f;
+}
+
+.rating-box{
+    display:inline-block;
+    padding:8px 16px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    font-weight:600;
+}
+.add-review-btn{
+    display:block;
+    margin:30px auto;
+    padding:12px 25px;
+    background:#6b4b2a;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.form-overlay{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-box{
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    width:350px;
+}
+
+.form-box input, textarea, select{
+    width:100%;
+    margin:8px 0;
+    padding:8px;
+}
+.edit-btn{
+    padding:8px 14px;
+    background:#b38b4d;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.edit-btn:hover{
+    background:#8f6a32;
+}
+
+.back-btn{
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 8px 16px;
+    background:#6b4b2a;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    z-index:1000;
+}
+
+.back-btn:hover{
+    background:#4f361e;
+}
+.review-title{
+    text-align:center;
+    margin:30px 0 10px 0;
+}
+
+.review-title h2{
+    font-family: Playfair Display, serif;
+    color:#6b4b2a;
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.title-line{
+    width:120px;
+    height:3px;
+    background:#b38b4d;
+    margin:0 auto;
+    border-radius:5px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="photos/logo1.png" alt="Lavender Planners Logo">
+    <h1>Lavender Planners</h1>
+</div>
+<a href="index.html" class="back-btn">← Back to Home</a>
+<div class="review-title">
+    <h2>What Our Customers Say</h2>
+    <div class="title-line"></div>
+</div>
+
+<!-- REVIEW 1 -->
+<div class="testimonial-wrapper">
+    <div class="media-card">
+        <video src="videos/wedding1.mp4" controls></video>
+        <div class="caption">Wedding Event</div>
+    </div>
+
+    <div class="testimonial-content">
+        <div class="profile">
+            <img src="photos/lady1.jpg">
+            <div class="profile-info">
+                <h3>Riya Sharma</h3>
+                <span>@riyasharma</span>
+            </div>
+        </div>
+
+        <div class="review-text">
+            "The decoration and management were perfect. Everything looked so beautiful and well organized."
+        </div>
+
+        <div class="rating-box">4.9 / 5.0 ⭐</div>
+    </div>
+</div>
+
+<!-- REVIEW 2 -->
+<div class="testimonial-wrapper">
+    <div class="media-card">
+        <video src="videos/mehndi2.mp4" controls></video>
+        <div class="caption">Mehndi Event</div>
+    </div>
+
+    <div class="testimonial-content">
+        <div class="profile">
+            <img src="photos/boy1.jpg">
+            <div class="profile-info">
+                <h3>Amit Verma</h3>
+                <span>@amitverma</span>
+            </div>
+        </div>
+
+        <div class="review-text">
+            "Lavender Planners made my daughter's birthday unforgettable. Very professional team."
+        </div>
+
+        <div class="rating-box">5.0 / 5.0 ⭐</div>
+    </div>
+</div>
+
+<!-- REVIEW 3 -->
+<div class="testimonial-wrapper">
+    <div class="media-card">
+       <video src="videos/event3.mp4" controls></video>
+       <div class="caption">Corporate Event</div>
+    </div>
+
+    <div class="testimonial-content">
+        <div class="profile">
+            <img src="photos/lady3.jpg">
+            <div class="profile-info">
+                <h3>Pooja Patil</h3>
+                <span>@poojapatil</span>
+            </div>
+        </div>
+
+        <div class="review-text">
+            "Very elegant decoration and smooth coordination. Highly recommended."
+        </div>
+
+        <div class="rating-box">4.8 / 5.0 ⭐</div>
+    </div>
+</div>
+
+<!-- REVIEW 4 -->
+<div class="testimonial-wrapper">
+    <div class="media-card">
+        <video src="videos/event3.mp4" controls></video>
+        <div class="caption">Engagement Ceremony</div>
+    </div>
+
+    <div class="testimonial-content">
+        <div class="profile">
+            <img src="photos/boy2.jpg">
+            <div class="profile-info">
+                <h3>Karan Joshi</h3>
+                <span>@karanjoshi</span>
+            </div>
+        </div>
+
+        <div class="review-text">
+            "Amazing lighting and stage setup. Lavender Planners did a wonderful job."
+        </div>
+
+        <div class="rating-box">4.9 / 5.0 ⭐</div>
+    </div>
+</div>
+<div id="reviewsContainer"></div>
+
+
+
+<button class="add-review-btn" onclick="openForm()">Add Your Review</button>
+<div class="form-overlay" id="formOverlay">
+  <div class="form-box">
+    <h2>Add Your Review</h2>
+
+    <input type="text" id="rname" placeholder="Your Name" required>
+
+  <input type="file" id="rphoto" accept="image/*">
+<input type="file" id="rmedia" accept="image/*,video/*">
+    <textarea id="rtext" placeholder="Your Review"></textarea>
+     <input type="text" id="revent" placeholder="Event Name" required>
+
+    <select id="rrating">
+      <option value="5.0">5.0</option>
+      <option value="4.5">4.5</option>
+      <option value="4.0">4.0</option>
+      <option value="3.5">3.5</option>
+      <option value="3.0">3.0</option>
+      <option value="2.5">2.5</option>
+      <option value="2.0">2.0</option>
+      <option value="1.5">1.5</option>
+      <option value="1.0">1.0</option>
+    </select>
+
+    
+    <button type="button" onclick="addReview()">Submit Review</button>
+<button type="button" onclick="closeForm()">Cancel</button>
+  </div>
+</div>
+
+
+
+
+<script>
+
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+let editIndex = -1;
+
+/* OPEN FORM */
+function openForm(){
+  document.getElementById("formOverlay").style.display="flex";
+}
+
+/* CLOSE FORM */
+function closeForm(){
+  document.getElementById("formOverlay").style.display="none";
+  clearForm();
+}
+
+/* CLEAR FORM */
+function clearForm(){
+  document.getElementById("rname").value = "";
+  document.getElementById("revent").value = "";
+  document.getElementById("rtext").value = "";
+  document.getElementById("rrating").value = "5.0";
+  document.getElementById("rphoto").value = "";
+  document.getElementById("rmedia").value = "";
+  editIndex = -1;
+}
+
+/* ADD OR UPDATE REVIEW */
+function addReview(){
+
+  let name = document.getElementById("rname").value.trim();
+  let eventName = document.getElementById("revent").value.trim();
+  let text = document.getElementById("rtext").value.trim();
+  let rating = document.getElementById("rrating").value;
+
+  let photoFile = document.getElementById("rphoto").files[0];
+  let mediaFile = document.getElementById("rmedia").files[0];
+
+  if(name==="" || eventName==="" || text===""){
+    alert("Please fill all required fields");
+    return;
+  }
+
+  let reviewObj = {
+    name: name,
+    event: eventName,
+    text: text,
+    rating: rating,
+    photo: "",
+    media: "",
+    mediaType: ""
+  };
+
+  // If editing
+  if(editIndex > -1){
+    reviewObj = reviews[editIndex];
+    reviewObj.name = name;
+    reviewObj.event = eventName;
+    reviewObj.text = text;
+    reviewObj.rating = rating;
+  }
+
+  // HANDLE PHOTO
+  if(photoFile){
+    let reader1 = new FileReader();
+    reader1.onload = function(e){
+      reviewObj.photo = e.target.result;
+      handleMedia();
+    };
+    reader1.readAsDataURL(photoFile);
+  } else {
+    handleMedia();
+  }
+
+  function handleMedia(){
+    if(mediaFile){
+      let reader2 = new FileReader();
+      reader2.onload = function(e){
+        reviewObj.media = e.target.result;
+        reviewObj.mediaType = mediaFile.type;
+        saveReview(reviewObj);
+      };
+      reader2.readAsDataURL(mediaFile);
+    } else {
+      saveReview(reviewObj);
+    }
+  }
+}
+
+/* SAVE REVIEW */
+function saveReview(reviewObj){
+
+  if(editIndex > -1){
+    reviews[editIndex] = reviewObj;
+  } else {
+    reviews.push(reviewObj);
+  }
+
+  localStorage.setItem("reviews", JSON.stringify(reviews));
+
+  refreshReviews();
+  closeForm();
+}
+
+/* REFRESH REVIEWS WITHOUT RELOAD */
+function refreshReviews(){
+  document.getElementById("reviewsContainer").innerHTML = "";
+  reviews.forEach((review, index) => displayReview(review, index));
+}
+
+/* DISPLAY REVIEW */
+function displayReview(review, index){
+
+  let mediaTag = "";
+
+  if(review.media){
+    if(review.mediaType && review.mediaType.startsWith("video")){
+      mediaTag = `<video src="${review.media}" controls></video>`;
+    } else {
+      mediaTag = `<img src="${review.media}">`;
+    }
+  }
+
+  let profilePhoto = review.photo ? review.photo : "photos/lady1.jpg";
+
+  let reviewHTML = `
+  <div class="testimonial-wrapper">
+    <div class="media-card">
+      ${mediaTag}
+      <div class="caption">${review.event}</div>
+    </div>
+
+    <div class="testimonial-content">
+      <div class="profile">
+        <img src="${profilePhoto}">
+        <div class="profile-info">
+          <h3>${review.name}</h3>
+          <span>@customer</span>
+        </div>
+      </div>
+
+      <div class="review-text">
+        "${review.text}"
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <div class="rating-box">${review.rating} / 5.0 ⭐</div>
+        <button onclick="editReview(${index})" class="edit-btn">Edit</button>
+        <button onclick="deleteReview(${index})" class="edit-btn" style="background:#a83232;">Delete</button>
+      </div>
+    </div>
+  </div>
+  `;
+
+  document.getElementById("reviewsContainer")
+    .insertAdjacentHTML("beforeend", reviewHTML);
+}
+
+/* EDIT */
+function editReview(index){
+  let review = reviews[index];
+  editIndex = index;
+
+  document.getElementById("rname").value = review.name;
+  document.getElementById("revent").value = review.event;
+  document.getElementById("rtext").value = review.text;
+  document.getElementById("rrating").value = review.rating;
+
+  openForm();
+}
+
+/* DELETE */
+function deleteReview(index){
+  reviews.splice(index,1);
+  localStorage.setItem("reviews", JSON.stringify(reviews));
+  refreshReviews();
+}
+
+/* LOAD ON START */
+window.onload = function(){
+  refreshReviews();
+};
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lavender Planners - Booking Form</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: "Segoe UI", sans-serif;
+    background:#f6efe7;
+}
+
+.page{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-card{
+    width:750px;
+    background:#fff;
+    border-radius:6px;
+    box-shadow:0 0 25px rgba(0,0,0,0.15);
+    overflow:hidden;
+}
+
+.form-header{
+    background:#f8dede;
+    padding:30px;
+    text-align:center;
+}
+
+.company-name{
+    font-size:14px;
+    letter-spacing:3px;
+    color:#7a4c7d;
+    font-weight:bold;
+}
+
+.form-title{
+    font-size:26px;
+    letter-spacing:4px;
+    margin-top:10px;
+}
+
+.form-body{
+    padding:40px 50px;
+}
+
+.section-title{
+    font-size:14px;
+    letter-spacing:2px;
+    margin:25px 0 15px;
+    border-bottom:1px solid #ccc;
+    padding-bottom:5px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.field{
+    flex:1;
+}
+
+label{
+    font-size:12px;
+    color:#444;
+}
+
+input, select, textarea{
+    width:100%;
+    border:none;
+    border-bottom:1px solid #999;
+    outline:none;
+    padding:6px 0;
+    font-size:14px;
+    background:transparent;
+}
+
+textarea{
+    resize:none;
+}
+
+.fees{
+    background:#fdeeee;
+    padding:15px;
+    border-radius:5px;
+}
+
+.proceed-btn{
+    margin-top:30px;
+    width:100%;
+    padding:12px;
+    background:#c2185b;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.proceed-btn:hover{
+    background:#a3154a;
+}
+
+.form-footer{
+    background:#f8dede;
+    padding:20px;
+    text-align:center;
+    color:#7a4c7d;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+<div class="form-card">
+
+<div class="form-header">
+    <div class="company-name">LAVENDER PLANNERS</div>
+    <div class="form-title">BOOKING FORM</div>
+</div>
+
+<div class="form-body">
+<form action="clients.jsp" method="post">
+
+<!-- CLIENT INFO -->
+<div class="section-title">CLIENT INFO</div>
+
+<div class="row">
+    <div class="field">
+        <label>Name</label>
+       <input type="text" id="clientName" name="client_name">
+    </div>
+    <div class="field">
+        <label>Phone</label>
+       <input type="text" id="phoneNumber" name="phone_number">
+    </div>
+</div>
+
+<div class="row">
+    <div class="field">
+        <label>Email</label>
+       <input type="email" id="email" name="email" >
+    </div>
+    <div class="field">
+        <label>City</label>
+  <input type="text" id="city" name="city" >
+    </div>
+</div>
+
+<!-- EVENT INFO -->
+<div class="section-title">EVENT INFO</div>
+
+<div class="row">
+    <div class="field">
+        <label>Event Name</label>
+        <select id="eventName" name="selected_event">
+            <option value="">Select Event</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Engagement">Engagement</option>
+            <option value="Mehndi">Mehndi</option>
+            <option value="Haldi">Haldi</option>
+            <option value="Sangeet">Sangeet</option>
+            <option value="Reception">Reception</option>
+            <option value="Corporate Meeting">Corporate Meeting</option>
+             <option value="Product Launch Event">Product Launch Event</option>
+            <option value="Corporate Party">Corporate Party</option>
+            <option value="Kids Birthday Party">Kids Birthday Party</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="field">
+        <label>Event Venue</label>
+        <input type="text" id="venue" name="event_venue">
+    </div>
+</div>
+
+<div class="row">
+    <div class="field">
+        <label>Event Date</label>
+        <input type="date" id="eventDate" name="event_date">
+    </div>
+</div>
+
+<!-- SELECTED SERVICES -->
+<div class="section-title">SELECTED SERVICES</div>
+
+<div class="row">
+    <div class="field">
+        <textarea id="servicesBox" rows="4" readonly>No services selected</textarea>
+    </div>
+</div>
+
+<!-- FEES -->
+<div class="section-title">FEES & CHARGES</div>
+
+<div class="fees">
+    <label>Total Amount</label>
+    <input type="text" id="totalAmount" value="₹ 0" readonly>
+</div>
+
+<button type="submit" class="proceed-btn">
+    Proceed
+</button>
+
+</form>
+</div>
+
+<div class="form-footer">
+    lavenderplanners@email.com | 9876543210 <br>
+    www.lavenderplanners.com
+</div>
+
+</div>
+</div>
+
+<script>
+
+// Load services when event changes
+document.getElementById("eventName")
+.addEventListener("change", loadSelectedServices);
+
+window.onload = loadSelectedServices;
+
+function loadSelectedServices(){
+
+    const services = JSON.parse(localStorage.getItem("selectedServices")) || [];
+    const storedEvent = localStorage.getItem("selectedEventType");
+    const selectedEvent = document.getElementById("eventName").value;
+
+    let servicesText = "";
+    let total = 0;
+
+    if(selectedEvent !== storedEvent || services.length === 0){
+        document.getElementById("servicesBox").value = "No services selected";
+        document.getElementById("totalAmount").value = "₹ 0";
+        return;
+    }
+
+    services.forEach(service=>{
+        servicesText += service.name + " (₹" + service.price + ")\n";
+        total += parseInt(service.price);
+    });
+
+    document.getElementById("servicesBox").value = servicesText;
+    document.getElementById("totalAmount").value = "₹ " + total;
+}
+
+
+// Save data and go to summary page
+function goToSummary(){
+
+    localStorage.setItem("clientName", document.getElementById("clientName").value);
+    localStorage.setItem("phone", document.getElementById("phoneNumber").value);
+    localStorage.setItem("email", document.getElementById("email").value);
+    localStorage.setItem("city", document.getElementById("city").value);
+    localStorage.setItem("eventName", document.getElementById("eventName").value);
+    localStorage.setItem("eventVenue", document.getElementById("venue").value);
+    localStorage.setItem("eventDate", document.getElementById("eventDate").value);
+
+    window.location.href = "demo.html";
+}
+
+</script>
+
+</body>
+</html>

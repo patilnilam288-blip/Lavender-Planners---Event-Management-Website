@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baby Shower — Lavender Planners</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+  --bg:#FFEFFD;        /* soft pink background */
+  --muted:#6A7AA3;     /* bluish muted text */
+  --accent:#FF9ECF;    /* pink accent */
+  --accent-2:#8EC5FF;  /* blue accent */
+  --card:#ffffff;
+  --radius:14px;
+  --maxW:1100px;
+}
+   
+*{box-sizing:border-box}
+   body{
+  margin:0;
+  font-family:"Poppins",system-ui;
+  background:linear-gradient(180deg,#FFEFFD,#E4F2FF);
+  color:#2b2b2b;
+  
+}
+
+   .container{
+  width:100%;
+  max-width:1400px;   /* wider like VS Code */
+  margin:0 auto;
+  padding:24px;
+}
+
+    /* Header */
+   .hero{
+  background: linear-gradient(90deg, rgba(255,158,207,0.15), rgba(142,197,255,0.15));
+  border-radius:var(--radius);
+  padding:28px;
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-bottom:20px;
+  
+}
+
+.eyebrow{
+  font-size:13px;
+  color:#2874A6;
+  font-weight:600;
+}
+    .hero-left{
+      flex:1;
+    }
+    
+    
+   h1{
+  margin:6px 0 8px;
+  font-family:"Great Vibes", cursive;
+  font-size:42px;
+  color:#C84E87;   /* dark pink */
+}
+
+p.lead{
+  color:#6A7AA3;
+}
+    .cta{
+      margin-top:14px;
+    }
+    .btn{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+    }
+    .btn-primary{
+  background:#FF9ECF;
+  color:white;
+  box-shadow:0 4px 10px rgba(255,158,207,0.3);
+}
+    .btn-ghost{
+  border:1px solid rgba(255,158,207,0.3);
+  color:#C84E87;
+}
+
+.btn-ghost:hover{
+  background:#FF9ECF;
+  color:white;
+}
+
+    .hero-media{
+      width:300px;
+      min-width:220px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(107,43,143,0.06);
+      background:linear-gradient(135deg,#fff,#f7f3ff);
+      padding:6px;
+    }
+    .hero-media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Sections */
+    section{ margin-bottom:28px; }
+
+    .section-title{ display:flex; justify-content:space-between; align-items:end; margin-bottom:12px; }
+    .section-title h2{ margin:0; font-size:18px; color:#42265b; }
+    .section-title p{ margin:0; font-size:13px; color:var(--muted); }
+
+    /* Gallery grid */
+    .grid{
+      display:grid;
+      gap:14px;
+    }
+    .themes{
+      grid-template-columns: repeat(2,1fr);
+    }
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 6px 18px rgba(32,18,50,0.04);
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+   .card img {
+  width: 180px;      /* bigger width */
+  height: 130px;     /* bigger height */
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.card {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 10px 25px rgba(107, 43, 143, 0.25);
+
+}
+
+.card img {
+  transition: transform .35s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+    .card h3{ margin:0; font-size:16px; color:#3d234f; }
+    .card p{ margin:6px 0 0; font-size:13px; color:var(--muted); }
+
+    /* Highlights */
+    .highlights{
+      grid-template-columns: repeat(4,1fr);
+    }
+    .highlight{
+      text-align:center;
+      padding:14px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#fff,#fbf9ff);
+      box-shadow:0 6px 18px rgba(40,24,60,0.03);
+    }
+    .highlight .icon{ font-size:28px; margin-bottom:8px; display:block; }
+    .highlight h4{ margin:0; font-size:14px; color:#42265b; }
+    .highlight p{ margin:8px 0 0; font-size:13px; color:var(--muted); }
+
+    /* Video */
+   .video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;  /* bigger + centered */
+    margin: 0 auto;    /* center horizontally */
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+video {
+    width: 100%;
+    display: block;
+    border-radius: 20px;
+}
+
+/* Play Button Style */
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 20px 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.play-button:hover {
+    background: rgba(0,0,0,0.7);
+}
+    /* Packages */
+    .packages{ grid-template-columns: repeat(3,1fr); }
+    .pkg{
+      padding:18px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#fff,#fdf7ff);
+      border:1px solid rgba(107,43,143,0.06);
+    }
+    .pkg h3{ margin:0 0 10px; font-size:16px; color:#3d234f; }
+    .pkg ul{ padding-left:16px; margin:0 0 12px; color:var(--muted); }
+    .pkg .price{ font-weight:700; color:#6b2b8f; font-size:18px; }
+
+    /* Gallery */
+    .clients{
+      grid-template-columns: repeat(4,1fr);
+    }
+    .clients img{ width:100%; height:210px; object-fit:cover; border-radius:10px; display:block; }
+
+    /* Contact */
+    .contact{
+      border-radius:12px;
+      padding:18px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      background:linear-gradient(90deg, rgba(255,214,224,0.12), rgba(203,181,255,0.08));
+    }
+    .contact .left{ flex:1; }
+    .contact .right{ display:flex; gap:8px; }
+    .icon img {
+  width: 48px;        /* change size as needed */
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 8px; /* center + spacing */
+}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .themes{ grid-template-columns: repeat(1,1fr); }
+      .packages{ grid-template-columns: repeat(1,1fr); }
+      .highlights{ grid-template-columns: repeat(2,1fr); }
+      .clients{ grid-template-columns: repeat(2,1fr); }
+      .hero{ flex-direction:column; align-items:flex-start; }
+      .hero-media{ width:100%; min-width:0; }
+    }
+    @media (max-width:520px){
+      h1{ font-size:36px; }
+      .hero{ padding:18px; }
+    }
+    .popup {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Popup image */
+.popup-img {
+  margin: auto;
+  display: block;
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 14px;
+  box-shadow: 0 0 20pxrgba(255,255,255,0.3);box-shadow: 0 0 20px rgba(255,255,255,0.3);animation: zoomIn .3s ease;
+}
+.highlight img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Hover effect */
+.highlight:hover img {
+  transform: scale(1.08);      /* smooth zoom */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Slight hover lift for the whole card */
+.highlight {
+  transition: transform 0.3s ease;
+}
+
+.highlight:hover {
+  transform: translateY(-4px);
+}
+
+/* Zoom animation */
+@keyframes zoomIn {
+  from { transform: scale(0.6); opacity:0; }
+  to   { transform: scale(1); opacity:1; }
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 20px;
+  right: 35px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.back-btn {
+    display: inline-block;
+    font-size: 14px;
+    color: #6b2b8f;
+    background: #f1e9ff;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    box-shadow: 0 3px 10px rgba(107, 43, 143, 0.15);
+}
+
+.back-btn:hover {
+    background: #6b2b8f;
+    color: white;
+    transform: translateX(-3px);
+}
+html, body {
+  width:100%;
+  overflow-x:hidden;
+   min-height: 100vh;
+}
+
+img, video {
+  max-width:100%;
+  height:auto;
+  display:block;
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+<a href="events.html" class="back-btn">← Back</a>
+    <!-- HERO -->
+    <header class="hero" role="banner">
+      <div class="hero-left">
+        <div class="eyebrow">Baby Shower • Lavender Planners</div>
+        <h1>Adorable Baby Shower Celebrations</h1>
+        <p class="lead">Celebrate the joy of welcoming a little one — soft pastels, dreamy props and charming setups crafted to make memories. Choose a theme, pick a package, and we'll handle the magic.</p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Book Now</a>
+          <a class="btn btn-ghost" href="#packages" style="margin-left:8px">View Packages</a>
+        </div>
+      </div>
+
+      <div class="hero-media" aria-hidden="true">
+        <!-- Replace with a beautiful baby-shower image -->
+        <img src="photos/k1.jpg" alt="Baby shower decoration">
+      </div>
+    </header>
+
+    <!-- Themes -->
+    <section id="themes">
+      <div class="section-title">
+        <h2>Popular Themes</h2>
+        <p>Pick a theme we can customize for you</p>
+      </div>
+
+      <div class="grid themes" style="margin-bottom:8px;">
+        <article class="card">
+          <img src="photos/k2.jpg" alt="Princess theme">
+          <div>
+            <h3>Princess • Pink & Gold</h3>
+            <p>Throne chair, floral backdrop, pastel balloons and golden accents.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/k4.jpg" alt="Twinkle star theme">
+          <div>
+            <h3>Twinkle Star</h3>
+            <p>Star lights, moon props, soft glowing ambience — dreamy evenings.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/k3.jpg" alt="Teddy bear theme">
+          <div>
+            <h3>Teddy Bear</h3>
+            <p>Warm browns, giant teddy props and cozy plush corners for photos.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="photos/k5.jpg" alt="Butterfly theme">
+          <div>
+            <h3>Butterfly & Blossoms</h3>
+            <p>Lavender florals, delicate butterflies and a romantic arch.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section id="highlights">
+      <div class="section-title">
+        <h2>Decoration Highlights</h2>
+        <p>Essentials we always include</p>
+      </div>
+
+      <div class="grid highlights" style="grid-template-columns:repeat(4,1fr);">
+        <div class="highlight">
+           <img src="photos/k6.jpg" alt="Balloon Icon">
+          <h4>Balloon Art</h4>
+          <p>Custom arches & backdrops</p>
+        </div>
+        <div class="highlight">
+          <img src="photos/k7.jpg" alt="Balloon Icon">
+          <h4>Photo Booth</h4>
+          <p>Props, frames & instant memories</p>
+        </div>
+        <div class="highlight">
+           <img src="photos/k8.jpg" alt="Balloon Icon">
+          <h4>Mom-to-Be Throne</h4>
+          <p>Comfort & style for the guest of honour</p>
+        </div>
+        <div class="highlight">
+           <img src="photos/k9.jpg" alt="Balloon Icon">
+          <h4>Cake Table</h4>
+          <p>Styled cake table & signage</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video">
+      <div class="section-title">
+        <h2>Baby Shower Moments</h2>
+        <p>A short look at our setups</p>
+      </div>
+
+      <div class="video-wrapper">
+    <video id="babyVideo" poster="your-poster-image.jpg">
+        <source src="videos/baby.mp4" type="video/mp4">
+    </video>
+
+    <div class="play-button" id="playButton">▶</div>
+</div>
+    </section>
+
+    
+
+    <!-- Clients gallery -->
+    <section id="clients">
+      <div class="section-title">
+        <h2>Real Events</h2>
+        <p>Some of our favourite moments</p>
+      </div>
+
+      <div class="grid clients" style="grid-template-columns:repeat(4,1fr); gap:12px;">
+        <img src="photos/k11.jpg" alt="client 1">
+        <img src="photos/k12.jpg" alt="client 2">
+        <img src="photos/k13.jpg" alt="client 3">
+        <img src="photos/k14.jpg" alt="client 4">
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Plan your Baby Shower</h2>
+        <p>Let's design a day you'll treasure</p>
+      </div>
+
+      <div class="contact" role="region" aria-label="Contact and booking">
+        <div class="left">
+          <strong style="display:block; font-size:18px; color:#42265b;">Ready to celebrate?</strong>
+          <div style="margin-top:6px; color:var(--muted)">Call or message us on WhatsApp to check availability & customize your package.</div>
+        </div>
+
+        <div class="right">
+          <!-- Replace phone number / whatsapp link -->
+          <a class="btn btn-primary" href="tel:+911234567890">Call +91 12345 67890</a>
+          <a class="btn btn-ghost" href="https://wa.me/911234567890" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align:center; padding:18px 6px; color:var(--muted); font-size:13px;">
+      © Lavender Planners • Designed with care
+    </footer>
+  </div>
+  <div id="popup" class="popup">
+  <span class="close">&times;</span>
+  <img class="popup-img" id="popupImage">
+</div>
+  <script>
+  const popup = document.getElementById("popup");
+  const popupImage = document.getElementById("popupImage");
+  const closeBtn = document.querySelector(".close");
+
+  // Click-to-zoom for all theme images
+  document.querySelectorAll(".card img").forEach(img => {
+    img.style.cursor = "zoom-in"; // show zoom cursor
+    img.addEventListener("click", () => {
+      popup.style.display = "block";
+      popupImage.src = img.src;
+    });
+  });
+
+  // Close popup
+  closeBtn.onclick = function() {
+    popup.style.display = "none";
+  }
+
+  // Close if clicked outside image
+  popup.onclick = function(e) {
+    if (e.target === popup) {
+      popup.style.display = "none";
+    }
+  }
+  const video = document.getElementById("babyVideo");
+const playBtn = document.getElementById("playButton");
+
+playBtn.addEventListener("click", () => {
+    video.play();
+    playBtn.style.display = "none";
+});
+</script>
+</body>
+</html>

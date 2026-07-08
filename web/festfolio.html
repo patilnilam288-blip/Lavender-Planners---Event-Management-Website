@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Portfolio Page</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Hero Section */
+        .hero-section {
+         
+            background: url("photos/me15.png") center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            height: 600px;   /* thodi height badhao */
+            
+   
+    background-size: cover;
+    background-position: top center;   /* important */
+        }
+
+        .content {
+            text-align: center;
+        }
+
+        .content h1 {
+            font-size: 50px;
+            letter-spacing: 3px;
+        }
+
+        .breadcrumb {
+            font-size: 18px;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Events Button */
+        .events-container {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .events-btn {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            background-color: #c9a43b;
+            color: white;
+            padding: 15px 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .dropdown {
+            position: absolute;
+            right: 60px;
+            top: 0;
+            background: white;
+            width: 180px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            color: black;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown.show {
+            max-height: 300px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 60px 80px;
+            background: #f8f8f8;
+            text-align: center;
+        }
+
+        .gallery-buttons button {
+            padding: 10px 25px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            background: #c9a43b;
+            color: white;
+        }
+
+        .gallery-buttons button.active {
+            background: black;
+        }
+
+        /* Image Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .video-item {
+            flex: 0 0 calc(33.33% - 30px);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #4b4f14;
+            padding: 10px;
+        }
+
+        .video-item video {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        @media(max-width: 992px){
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-item {
+                flex: 0 0 calc(50% - 30px);
+            }
+        }
+
+        @media(max-width: 600px){
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-item {
+                flex: 0 0 100%;
+            }
+        }
+        .portfolio-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: white;
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Shine Layer */
+.portfolio-title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.7),
+    transparent
+  );
+  transform: skewX(-25deg);
+}
+
+/* Hover Animation */
+.portfolio-title:hover::before {
+  animation: shine 1s forwards;
+}
+.home-btn {
+    position: fixed; /* stays in place even when scrolling */
+    top: 20px;
+    left: 20px;
+    background-color: #c9a43b;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    z-index: 1000; /* ensures it appears above other elements */
+    transition: background 0.3s;
+}
+
+.home-btn:hover {
+    background-color: #a07d2c;
+}
+
+@keyframes shine {
+  100% {
+    left: 150%;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Back to Home Button -->
+<a href="index.html" class="home-btn">Home</a>
+
+<div class="hero-section">
+    <div class="content">
+        <h1>PORTFOLIO</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> > Festive Picture Gallery
+        </div>
+    </div>
+
+    <div class="events-container">
+        <button class="events-btn" onclick="toggleDropdown()">EVENTS</button>
+        <div class="dropdown" id="dropdownMenu">
+            <a href="portfolio.html">Wedding</a>
+            <a href="mehndifolio.html">Mehndi</a>
+            <a href="haldifolio.html">Haldi</a>
+            <a href="corportfolio.html">Corporate</a>
+            <a href="birthfolio.html">Birthday</a>
+            <a href="festfolio.html">Festival</a>
+        </div>
+    </div>
+</div>
+
+<section class="gallery-section">
+
+    <h2>Timeless Celebrations, Endless Memories.</h2>
+
+    <div class="gallery-buttons">
+        <button id="imgBtn" class="active" onclick="filterGallery('image')">Images</button>
+        <button id="vidBtn" onclick="filterGallery('video')">Videos</button>
+    </div>
+
+    <!-- Images -->
+    <div class="gallery-grid image-section">
+
+        <div class="gallery-item">
+            <img src="photos/de1.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de2.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de3.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de4.jpg">
+        </div>
+        <div class="gallery-item">
+            <img src="photos/de5.jpg">
+        </div>
+        <div class="gallery-item">
+            <img src="photos/de6.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de7.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de8.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de9.jpg">
+        </div>
+        <div class="gallery-item">
+            <img src="photos/de10.jpg">
+        </div>
+         <div class="gallery-item">
+            <img src="photos/de11.jpg">
+        </div>
+        <div class="gallery-item">
+            <img src="photos/de12.jpg">
+        </div>
+        <div class="gallery-item">
+            <img src="photos/de13.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de14.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de15.jpg">
+        </div>
+
+        <div class="gallery-item">
+            <img src="photos/de16.jpg">
+        </div>
+        <div class="gallery-item">
+            <img src="photos/de17.jpg">
+        </div>
+       
+        
+       
+    </div>
+
+    <!-- Videos -->
+    <div class="video-grid video-section hide">
+
+        <div class="video-item">
+            <video controls>
+                <source src="videos/festi.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="video-item">
+            <video controls>
+                <source src="videos/festi1.mp4" type="video/mp4">
+            </video>
+        </div>
+
+       
+        
+       
+
+       
+
+    </div>
+
+</section>
+
+<script>
+
+function toggleDropdown() {
+    document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+function filterGallery(type) {
+
+    const imageSection = document.querySelector(".image-section");
+    const videoSection = document.querySelector(".video-section");
+
+    if(type === "image") {
+        imageSection.classList.remove("hide");
+        videoSection.classList.add("hide");
+        imgBtn.classList.add("active");
+        vidBtn.classList.remove("active");
+    }
+
+    if(type === "video") {
+        videoSection.classList.remove("hide");
+        imageSection.classList.add("hide");
+        vidBtn.classList.add("active");
+        imgBtn.classList.remove("active");
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mehndi Packages - Lavender Planners</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffe0f0,#fff8dc);
+}
+
+h1{
+    text-align:center;
+    padding:40px 0;
+    font-size:38px;
+    color:#7b1fa2;
+}
+
+.container{
+     display:flex;
+    justify-content:center;
+    gap:60px;              /* More spacing */
+    flex-wrap:wrap;
+    padding:20px 0 80px;
+}
+
+.package-card{
+   width:400px;          /* Bigger card */
+    background:white;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+    overflow:hidden;
+    text-align:center;
+    transition:0.4s ease;
+    cursor:pointer;
+    position:relative;
+}
+
+/* Hover Lift + Glow */
+.package-card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 25px 45px rgba(123,31,162,0.4);
+}
+
+/* Image */
+.package-card img{
+    width:100%;
+    height:350px;         /* Bigger image */
+    object-fit:contain;   /* Full image visible (no crop) */
+    background:#f8f8f8;   /* Clean background if empty space */
+    transition:0.5s ease;
+}
+
+/* Image Zoom */
+.package-card:hover img{
+    transform:scale(1.08);
+}
+
+/* Shine Effect */
+.package-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-75%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.7) 50%,0
+        rgba(255,255,255,0) 100%
+    );
+    transform:skewX(-25deg);
+}
+
+.package-card:hover::before{
+    animation:shine 0.9s forwards;
+}
+
+@keyframes shine{
+    100%{
+        left:125%;
+    }
+}
+
+.package-title{
+   font-size:24px;
+    margin:20px 0 20px;
+    font-weight:600;
+}
+
+
+
+/* Top Borders */
+.silver{
+    border-top:6px solid #b0bec5;
+}
+
+.gold{
+    border-top:6px solid #fbc02d;
+}
+
+.platinum{
+    border-top:6px solid #6a1b9a;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌿 Mehndi Packages</h1>
+
+<div class="container">
+
+<!-- SILVER -->
+<div class="package-card silver" onclick="goToPackage('msilver.html')">
+    <img src="photos/silvermehndi.png" alt="Silver Mehndi">
+    <div class="package-title">Silver Mehndi Package</div>
+    
+</div>
+
+<!-- GOLD -->
+<div class="package-card gold" onclick="goToPackage('mgold.html')">
+    <img src="photos/goldmehndi.png" alt="Gold Mehndi">
+    <div class="package-title">Gold Mehndi Package</div>
+  
+</div>
+
+<!-- PLATINUM -->
+<div class="package-card platinum" onclick="goToPackage('mplatinum.html')">
+    <img src="photos/platinummemhndi.png" alt="Platinum Mehndi">
+    <div class="package-title">Platinum Mehndi Package</div>
+   
+</div>
+
+</div>
+
+<script>
+function goToPackage(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>

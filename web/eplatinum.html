@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Engagement Package - Platinum</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 30px;
+    color: #6a5acd;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.service-card {
+    width: 300px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    padding-bottom: 15px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.28);
+}
+
+.service-card img {
+    width: 300px;
+    height: 400px;
+    object-fit: cover;
+}
+
+.service-card h3 {
+    margin: 12px 0 5px;
+    font-size: 20px;
+}
+
+.price {
+    font-weight: 600;
+    color: #6a5acd;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+button {
+    background: #6a5acd;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #483d8b;
+}
+
+input {
+    padding: 6px;
+    width: 80%;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background: #444;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="engagementp.html">⬅ Back</a>
+
+<h1>💎 Platinum Engagement Package</h1>
+
+<div class="container">
+
+<div class="service-card">
+<img src="photos/ee1.jpg">
+<h3>Luxury Venue Decoration</h3>
+<div class="price">₹60,000</div>
+<button onclick="toggleSelect('Luxury Venue Decoration', 60000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee2.jpg">
+<h3>Premium Ring Stage Setup</h3>
+<div class="price">₹55,000</div>
+<button onclick="toggleSelect('Premium Ring Stage Setup', 55000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee3.jpg">
+<h3>Grand Couple Entry</h3>
+<div class="price">₹35,000</div>
+<button onclick="toggleSelect('Grand Couple Entry', 35000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee4.jpg">
+<h3>Cinematic Photography & Drone</h3>
+<div class="price">₹75,000</div>
+<button onclick="toggleSelect('Cinematic Photography & Drone', 75000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee5.jpg">
+<h3>Luxury Theme Concept</h3>
+<div class="price">₹40,000</div>
+<button onclick="toggleSelect('Luxury Theme Concept', 40000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee6.jpg">
+<h3>Live Band & Entertainment</h3>
+<div class="price">₹38,000</div>
+<button onclick="toggleSelect('Live Band & Entertainment', 38000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee7.jpg">
+<h3>Premium Dessert Lounge</h3>
+<div class="price">₹30,000</div>
+<button onclick="toggleSelect('Premium Dessert Lounge', 30000, this)">Select</button>
+</div>
+
+<div class="service-card">
+<img src="photos/ee9.jpg">
+<h3>Advanced Lighting & Effects</h3>
+<div class="price">₹42,000</div>
+<button onclick="toggleSelect('Advanced Lighting & Effects', 42000, this)">Select</button>
+</div>
+
+<!-- Catering -->
+<div class="service-card">
+<img src="photos/ee8.jpg">
+<h3>Luxury Catering</h3>
+<div class="price" id="cateringPriceText">
+₹500 per plate (100 plates = ₹50000)
+</div>
+<input type="number" id="plateCount" placeholder="Enter number of plates" min="1" onchange="updateCateringPrice()">
+<button onclick="toggleCatering(this)">Select</button>
+</div>
+
+</div>
+
+<div style="text-align:center;margin:40px 0;">
+<button onclick="proceedToForm()">Proceed</button>
+</div>
+
+<script>
+let selectedServices = [];
+let totalAmount = 0;
+
+function toggleSelect(serviceName, price, btn) {
+    if (btn.classList.contains("selected")) {
+        btn.classList.remove("selected");
+        btn.innerText = "Select";
+        selectedServices = selectedServices.filter(s => s.name !== serviceName);
+        totalAmount -= price;
+    } else {
+        btn.classList.add("selected");
+        btn.innerText = "Selected";
+        selectedServices.push({ name: serviceName, price: price });
+        totalAmount += price;
+    }
+}
+
+let cateringPricePerPlate = 500;
+let currentCateringTotal = 50000;
+
+function updateCateringPrice() {
+    let plates = document.getElementById("plateCount").value;
+    if (plates && plates > 0) {
+        currentCateringTotal = plates * cateringPricePerPlate;
+        document.getElementById("cateringPriceText").innerText =
+        "₹500 per plate (" + plates + " plates = ₹" + currentCateringTotal + ")";
+    }
+}
+
+function toggleCatering(btn) {
+    let plates = document.getElementById("plateCount").value || 100;
+    let serviceName = "Luxury Catering (" + plates + " plates)";
+    let price = currentCateringTotal;
+
+    if (btn.classList.contains("selected")) {
+        btn.classList.remove("selected");
+        btn.innerText = "Select";
+        selectedServices = selectedServices.filter(s => !s.name.includes("Catering"));
+        totalAmount -= price;
+    } else {
+        btn.classList.add("selected");
+        btn.innerText = "Selected";
+        selectedServices.push({ name: serviceName, price: price });
+        totalAmount += price;
+    }
+}
+
+function proceedToForm() {
+    localStorage.setItem("selectedServices", JSON.stringify(selectedServices));
+    localStorage.setItem("totalAmount", totalAmount);
+
+    // IMPORTANT FIX
+    localStorage.setItem("selectedEventType", "Engagement");
+
+    window.location.href = "client.html";
+}
+</script>
+
+</body>
+</html>

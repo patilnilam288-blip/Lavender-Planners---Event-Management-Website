@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lavender Planners — About Us (Rose-Gold)</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+  :root{
+    --rose-1: #fbe9ea;      
+    --rose-2: #f6d8d8;      
+    --rose-3: #f0bfbf;      
+    --rose-gold: linear-gradient(135deg, rgba(235,175,151,1), rgba(236,190,172,1));
+    --accent: #b86b56;      
+    --text-dark:#2b2b2b;
+    --muted:#6f6b69;
+    --glass: rgba(255,255,255,0.6);
+    --glass-strong: rgba(255,255,255,0.85);
+    --shadow: 0 10px 30px rgba(184,107,86,0.10);
+    --radius: 14px;
+    --max-width: 1400px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #fff8f6 0%, #fff2f0 100%);
+    color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+    padding:28px;
+    line-height:1.5;
+     zoom: 1;
+  overflow-x: hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  /* Container */
+  .wrap {
+  width: 100%;
+  max-width: 1400px;   /* increase width */
+  margin: 0 auto;
+}
+
+  /* Back button */
+  .back-button{
+    display:inline-flex;align-items:center;gap:10px;
+    background:transparent;border:1px solid rgba(184,107,86,0.12);
+    color:var(--accent);padding:10px 14px;border-radius:999px;font-weight:600;
+    text-decoration:none;margin-bottom:18px;transition:all .25s ease;
+  }
+  .back-button:hover{transform:translateX(-6px);box-shadow:var(--shadow);background:rgba(184,107,86,0.04);}
+
+  /* Header */
+  header.site-header{
+    display:flex;align-items:center;gap:18px;justify-content:space-between;margin-bottom:22px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:16px;
+  }
+  header {
+    padding: 10px 60px;   /* was bigger — now compact */
+}
+
+  .brand .logo{
+    width:78px;height:78px;border-radius:12px;overflow:hidden;object-fit:cover;
+    box-shadow:0 8px 26px rgba(184,107,86,0.12);
+  }
+  
+  .brand h1{
+    font-family:"Playfair Display", serif;font-size:1.8rem;color:var(--accent);letter-spacing:0.6px;margin:0;
+  }
+  nav.top-nav a{margin-left:14px;padding:10px 12px;border-radius:10px;font-weight:600;color:var(--muted);}
+  nav.top-nav a.cta{background:var(--accent);color:white;box-shadow:0 8px 28px rgba(184,107,86,0.12);}
+
+  /* HERO */
+  .hero{
+    display:grid;grid-template-columns:1fr 420px;gap:30px;
+    align-items:center;background:var(--glass-strong);padding:34px;border-radius:18px;box-shadow:var(--shadow);
+    position:relative;overflow:visible;margin-bottom:36px;
+  }
+  .hero h2{font-family:"Playfair Display";font-size:2.6rem;margin-bottom:8px;color:#6a3b32;}
+  .hero p.lead{color:var(--muted);font-size:1.05rem;margin-bottom:18px;}
+  .hero .cta-row{display:flex;gap:12px;align-items:center;}
+  .btn{
+    padding:12px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer;transition:all .28s ease;
+    background:linear-gradient(90deg,#ebaf97,#ecbeac); /* fixed gradient */
+  }
+  .btn.btn-ghost{background:transparent;border:1px solid rgba(43,43,43,0.06);}
+  .btn.primary{background:var(--accent);color:white;box-shadow:0 12px 30px rgba(184,107,86,0.12);}
+
+  /* Floating foil petals (decor) */
+  .foil{
+    position:absolute;border-radius:50%;mix-blend-mode:screen;opacity:0.95;filter:blur(.5px);
+  }
+  .foil.f1{width:140px;height:140px;right:-20px;top:-40px;background:radial-gradient(circle,#ffd9d2,#f7bfa8);animation:drift1 9s ease-in-out infinite;}
+  .foil.f2{width:90px;height:90px;left:-30px;bottom:20px;background:radial-gradient(circle,#fff0e9,#f2c8b8);animation:drift2 11s ease-in-out infinite;}
+  .foil.f3{width:60px;height:60px;right:6%;bottom:-24px;background:radial-gradient(circle,#ffe6f0,#ffd2c9);animation:drift3 8s ease-in-out infinite;}
+  @keyframes drift1{0%{transform:translateY(0) rotate(0);}50%{transform:translateY(22px) rotate(14deg);}100%{transform:translateY(0) rotate(0);}}
+  @keyframes drift2{0%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-18px) rotate(8deg);}100%{transform:translateY(0) rotate(-6deg);}}
+  @keyframes drift3{0%{transform:translateY(0);}50%{transform:translateY(18px);}100%{transform:translateY(0);}}
+
+  /* Right card (video preview) */
+  .preview-card{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,249,0.6));padding:12px;border-radius:12px;}
+  .preview-card video{width:100%;height:210px;object-fit:cover;border-radius:8px;display:block;}
+  .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .thumbs img{width:100%;height:200px;object-fit:cover;border-radius:8px;border:1px solid rgba(0,0,0,0.04);}
+  header{
+    height:78px;              /* 🔥 lock height */
+    padding:0 60px;           /* vertical padding removed */
+}
+header *{
+    line-height:1.1;
+}
+
+  /* SERVICES */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px;}
+  .service-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,249,0.7));
+    border-radius:12px;padding:18px;text-align:center;box-shadow:0 8px 24px rgba(184,107,86,0.06);
+    transition:transform .35s ease, box-shadow .35s ease;overflow:hidden;
+  }
+  .service-card:hover{transform:translateY(-8px);box-shadow:0 18px 44px rgba(184,107,86,0.12);}
+  .service-card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:12px;}
+  .service-card h3{font-family:"Playfair Display";margin-bottom:6px;color:#6a3b32;}
+  .service-card p{color:var(--muted);font-size:.98rem;}
+
+  /* ABOUT SECTION */
+  .about{
+    display:grid;grid-template-columns:1fr 460px;gap:28px;margin-top:36px;align-items:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,249,0.6));
+    padding:28px;border-radius:14px;box-shadow:0 12px 30px rgba(184,107,86,0.06);
+  }
+  .about .text h2{font-family:"Playfair Display";font-size:2rem;margin-bottom:12px;color:#6a3b32;}
+  .about .text p{color:var(--muted);margin-bottom:14px;}
+  .about .photo img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.06);}
+
+  /* PORTFOLIO */
+  .portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;}
+  .portfolio .card{position:relative;border-radius:12px;overflow:hidden;min-height:220px;}
+  .portfolio img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+  .portfolio .overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.32));display:flex;align-items:flex-end;padding:20px;color:white;font-weight:700;font-size:1.05rem;}
+  .portfolio .card:hover img{transform:scale(1.06);}
+
+  /* CONTACT */
+  .contact{margin-top:26px;background:linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,250,249,0.88));padding:22px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(184,107,86,0.06);}
+  .contact .info p{margin:0;color:var(--muted);font-weight:600;}
+  .contact .info p span{display:block;color:#6a3b32;font-size:1.1rem;font-weight:700;}
+
+  /* Footer small */
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:.95rem;}
+
+  /* Animations entry */
+  .fade-in-up{opacity:0;transform:translateY(24px);animation:enterUp .8s ease forwards;}
+  .fade-in-up.delay-1{animation-delay:.18s}.fade-in-up.delay-2{animation-delay:.36s}.fade-in-up.delay-3{animation-delay:.54s;}
+  @keyframes enterUp{to{opacity:1;transform:none;}}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero{grid-template-columns:1fr 360px;}
+    .about{grid-template-columns:1fr 320px;}
+    .portfolio{grid-template-columns:repeat(2,1fr);}
+    .services{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:720px){
+    body{padding:18px;}
+    .hero{grid-template-columns:1fr; padding:22px;}
+    .services{grid-template-columns:1fr;}
+    .about{grid-template-columns:1fr; padding:18px;}
+    .portfolio{grid-template-columns:1fr;}
+    .brand h1{font-size:1.25rem;}
+    nav.top-nav{display:none;}
+  }
+
+  /* Portfolio video box */
+  .portfolio-box {
+  width: 100%;
+  height: 600px;       /* fixed height or you can use responsive vh */
+  border-radius: 22px;
+  overflow: hidden;
+  margin: 50px 0;
+  box-shadow: 0 8px 30px rgba(255, 182, 193, 0.35);
+  position: relative;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+}
+
+.full-video {
+  position: absolute;       /* position absolute to cover container */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* cover ensures it fills container */
+  border-radius: 22px;
+  transition: transform 0.6s ease;
+}
+
+.portfolio-box:hover .full-video {
+  transform: scale(1.07);
+}
+  @keyframes fadeUp {from {transform: translateY(40px);opacity:0;} to {transform: translateY(0);opacity:1;}}
+
+  .muted{color:var(--muted);}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html" class="back-button">Back to Home</a>
+
+    <header class="site-header fade-in-up delay-1">
+      <div class="brand">
+        <img src="photos/pic9.jpg" alt="Logo" class="logo">
+        <div>
+          <h1>Lavender Planners</h1>
+          <div class="muted">Luxury Events & Bespoke Design</div>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="services.html">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a class="cta" href="contact.html">Contact Us</a>
+      </nav>
+    </header>
+
+    <section class="hero fade-in-up delay-2" aria-label="hero">
+      <div>
+        <h2>We design unforgettable celebrations</h2>
+        <p class="lead">From intimate soirées to grand weddings — we blend rose-gold elegance, curated florals, and flawless execution to craft memories that glow.</p>
+
+        <div class="services" style="margin-top:22px">
+          <div class="service-card fade-in-up delay-3">
+            <img src="photos/a1.jpg" alt="">
+            <h3>Catering</h3>
+            <p>Gourmet menus & bespoke service.</p>
+          </div>
+          <div class="service-card fade-in-up delay-3">
+            <img src="photos/a2.jpg" alt="">
+            <h3>Floral</h3>
+            <p>Seasonal, romantic floral art.</p>
+          </div>
+          <div class="service-card fade-in-up delay-3">
+            <img src="photos/a3.jpg" alt="">
+            <h3>Entertainment</h3>
+            <p>Handpicked talent for every mood.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-box">
+        <video class="full-video" autoplay muted loop playsinline>
+          <source src="videos/about.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="foil f1" aria-hidden="true"></div>
+      <div class="foil f2" aria-hidden="true"></div>
+      <div class="foil f3" aria-hidden="true"></div>
+    </section>
+
+    <section class="about fade-in-up delay-1" id="about">
+      <div class="text">
+        <h2>About Us</h2>
+        <p>Welcome to Lavender Planners — where rose-gold luxury meets meticulous planning. Our passionate team transforms your vision into an exquisite reality with careful sourcing, artistic design, and flawless execution.</p>
+        <p>We specialize in personalized experiences: tailored menus, signature floral installations, immersive lighting, and elevated guest experiences. Every detail is curated so your event feels truly yours.</p>
+        <a class="btn primary" href="#contact" style="margin-top:6px;background:linear-gradient(90deg,#b86b56,#e3a08a);color:white">Learn More</a>
+      </div>
+      <div class="photo">
+        <img src="photos/logo1.png" alt="Team photo">
+      </div>
+    </section>
+
+    <section id="portfolio" style="margin-top:22px">
+      <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:12px">
+        <h3 style="font-family:Playfair Display;margin:0;color:#6a3b32">Selected Work</h3>
+        <div class="muted">Curated moments</div>
+      </div>
+
+      <div class="portfolio">
+        <div class="card">
+          <img src="photos/g1.jpg" alt="Parties">
+          <div class="overlay">Parties</div>
+        </div>
+        <div class="card">
+          <img src="photos/g2.jpg" alt="Weddings">
+          <div class="overlay">Weddings</div>
+        </div>
+        <div class="card">
+          <img src="photos/g3.jpg" alt="Corporate">
+          <div class="overlay">Corporate</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact fade-in-up delay-2" aria-label="contact">
+      <div class="info">
+        <p class="muted">Phone</p>
+        <p><span>(253) 352-6258</span></p>
+      </div>
+      <div class="info">
+        <p class="muted">Email</p>
+        <p><span>hello@lavenderplanners.com</span></p>
+      </div>
+      <div style="text-align:right">
+        <a class="btn primary" href="mailto:hello@lavenderplanners.com" style="background:linear-gradient(90deg,#b86b56,#e3a08a);color:white">Contact Us</a>
+      </div>
+    </section>
+
+    <footer class="fade-in-up delay-3">
+      © <strong>Lavender Planners</strong> • Crafted with rose-gold care
+    </footer>
+  </div>
+</body>
+</html>

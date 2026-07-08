@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wedding Events - Lavender Planners</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg,#fdf7ff,#f3e9ff);
+      color: #4c3075;
+    }
+
+    /* ---------- Hero Header ---------- */
+    .hero {
+      height: 85vh;
+      background: linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)), 
+                  url('photos/post12.jpg') no-repeat center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 12px 40px;
+      background: #ffffff;
+      color: #8e44ad;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .hero button:hover {
+      background: #f0e1ff;
+      transform: scale(1.05);
+    }
+
+    /* ---------- Video ---------- */
+    .video-section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .video-section h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: #8e44ad;
+      margin-bottom: 30px;
+    }
+
+    .video-box {
+      display: flex;
+      justify-content: center;
+    }
+
+    .video-section video {
+      width: 500px;
+      height: 520px;
+      border-radius: 30px;
+      object-fit: cover;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    /* ---------- Gallery ---------- */
+    .gallery-section {
+      padding: 50px 20px 80px;
+      text-align: center;
+    }
+
+    .gallery-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      margin-bottom: 30px;
+      color: #8e44ad;
+    }
+    .back-btn-container{
+    text-align: left;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.bg-section{
+    position: relative;  /* very important */
+    height: 300px;
+    background-image: url("photos/pattern.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.back-btn{
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 10px 22px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 10;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover{
+    background: rgba(0,0,0,0.85);
+    transform: translateX(-3px);
+}
+
+
+    .gallery-grid {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+
+    /* ✅ Fixed Card Style */
+    .category-box {
+      background: white;
+      border-radius: 22px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: 0.4s ease;
+    }
+
+    .category-box img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .category-box:hover img {
+      transform: scale(1.1);
+      filter: brightness(0.85);
+    }
+
+    .category-box p {
+      padding: 15px;
+      font-weight: 600;
+      font-size: 16px;
+      color: #4c3075;
+      background: #fff;
+    }
+
+    .category-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .video-section video {
+        width: 95%;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<a href="events.html" class="back-btn">← Back to Events</a>
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="photos/pic9.jpg" alt="Logo">
+    <h1>Lavender Planners</h1>
+    <p>Creating Magical Wedding Moments</p>
+    <button>Book Your Event</button>
+  </section>
+
+  <!-- Video Section -->
+  <section class="video-section">
+    <h2>Our Wedding Highlights</h2>
+    <div class="video-box">
+      <video controls autoplay muted loop>
+        <source src="videos/post1.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <h2 class="gallery-title">Our Wedding Decor Gallery</h2>
+
+    <div class="gallery-grid">
+      <div class="category-box">
+        <img src="photos/w1.jpg">
+        <p>Stage Decoration</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w2.jpg">
+        <p>Mehendi Setup</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w3.jpg">
+        <p>Haldi Ceremony</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w4.jpg">
+        <p>Reception Decoration</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w5.jpg">
+        <p>Wedding Mandap</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w6.jpg">
+        <p>Entrance Decoration</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w7.jpg">
+        <p>Sangeet Night Setup</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w8.jpg">
+        <p>Bridal & Couple Entry Decor</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w9.jpg">
+        <p>Royal Wedding Theme</p>
+      </div>
+
+      <div class="category-box">
+        <img src="photos/w10.jpg">
+        <p>Destination Wedding Decor</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

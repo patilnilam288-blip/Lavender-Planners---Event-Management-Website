@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Booking Summary & Payment — Blue Glass UI</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1: #eaf4ff;
+    --bg2: #f3fbff;
+    --glass: rgba(255,255,255,0.14);
+    --glass-2: rgba(255,255,255,0.22);
+    --neon: #0ea5ff; /* electric blue */
+    --neon-2: #1fb6ff;
+    --accent-dark: #073b55;
+    --muted: #6b7280;
+    --success: #16a34a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 36px;
+  color: var(--accent-dark);
+
+  background:
+    radial-gradient(circle at top left, rgba(14,165,255,0.25), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(255,200,100,0.18), transparent 45%),
+    linear-gradient(135deg, #0b1220, #0f1c2e);
+  }
+
+  /* Container */
+  .bill-container {
+    max-width: 880px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(3,10,25,0.12);
+    position: relative;
+    overflow: visible;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent-dark);
+  }
+
+  .top-row {
+    display:flex;
+    gap:16px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .pill {
+    background: linear-gradient(90deg, rgba(14,165,255,0.08), rgba(31,182,255,0.06));
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 600;
+    color: var(--neon);
+    border: 1px solid rgba(31,182,255,0.12);
+    box-shadow: 0 4px 20px rgba(14,165,255,0.06);
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 18px 0 8px;
+  }
+
+  .info-box, .service-box {
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55));
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(11,78,110,0.06);
+    margin-bottom: 16px;
+    min-height: 48px;
+  }
+
+  .info-row { font-size: 15px; margin: 6px 0; color: #133b4a; }
+  .service-row { padding: 10px 0; border-bottom: 1px dashed rgba(14,165,255,0.06); font-weight: 500; color: #0b3b4f; }
+
+  .summary-footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-top: 14px;
+  }
+
+  .total-amount {
+    text-align: right;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  /* Pay button - glass + neon */
+  .pay-btn {
+    background: linear-gradient(90deg, rgba(14,165,255,0.18), rgba(31,182,255,0.12));
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    gap:10px;
+    align-items:center;
+    box-shadow: 0 8px 30px rgba(14,165,255,0.12), 0 0 18px rgba(14,165,255,0.06) inset;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .pay-btn:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(14,165,255,0.18); }
+
+  .pay-btn .dot {
+    width:10px; height:10px; border-radius:50%; background:linear-gradient(180deg,var(--neon),var(--neon-2));
+    box-shadow: 0 6px 18px rgba(31,182,255,0.35);
+  }
+
+  /* Modal (payment) */
+  .modal-backdrop {
+    position: fixed; inset:0; background: rgba(6,20,30,0.45); display:none;
+    align-items:center; justify-content:center; z-index:1200;
+    padding: 20px;
+    backdrop-filter: blur(6px) saturate(120%);
+  }
+
+  .modal {
+     max-width: 860px;
+  border-radius: 18px;
+  padding: 22px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.10),
+    rgba(255,255,255,0.05)
+  );
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.12),
+    0 0 40px rgba(14,165,255,0.35),
+    0 0 80px rgba(31,182,255,0.25),
+    inset 0 0 40px rgba(255,255,255,0.04);
+
+  backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  /* Glass header */
+  .modal-header {
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .modal-title 
+  {
+      font-size: 22px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px; }
+  
+  .modal-title::before
+  {
+  content: "🛡️";
+  font-size: 22px;
+}
+  .modal-sub { color: rgba(255,255,255,0.85); font-size:13px; font-weight:600; opacity:0.9; }
+
+  .close-btn {
+    background: transparent; border: 1px solid rgba(255,255,255,0.06); color: white; padding:6px 10px; border-radius:8px;
+    cursor:pointer; font-weight:700;
+  }
+
+  .modal-body { display:flex; gap:18px; margin-top:12px; color:#053045; }
+  .left, .right { flex:1; min-width:0; }
+
+  /* Payment method list (left) */
+  .method-list {  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; }
+  .method-item {
+    display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; cursor:pointer;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+    transition: transform .14s ease, box-shadow .14s ease;
+    color: #e6f7ff;
+    font-weight:600;
+  }
+  .method-item:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(14,165,255,0.06); }
+  .method-item.active {
+    background: linear-gradient(90deg, rgba(14,165,255,0.18), rgba(31,182,255,0.12));
+    box-shadow: 0 18px 40px rgba(14,165,255,0.16);
+    color: white;
+  }
+
+  .method-item .label { font-size:15px; }
+
+  /* Right side content */
+  .method-content {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.03);
+    min-height: 160px;
+  }
+
+  .qr-img {
+    width: 200px; height:200px; object-fit:cover; display:block; margin: 8px auto; border-radius:10px;
+    box-shadow: 0 8px 24px rgba(2,8,20,0.45);
+  }
+
+  label { display:block; font-size:13px; margin:8px 0 6px; color: rgba(255,255,255,0.9); font-weight:600; }
+  .input {
+    width:100%;
+    padding:10px 12px;
+    border-radius:10px;
+    border: none;
+    outline:none;
+    background: rgba(255,255,255,0.04);
+    color: white;
+    font-weight:600;
+    font-size:15px;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.02);
+  }
+
+  .small-row { display:flex; gap:10px; }
+  .small-row .input { flex:1; }
+
+  .pay-action {
+    margin-top:12px;
+    display:flex; gap:10px; align-items:center;
+  }
+
+  .confirm-btn {
+    background: linear-gradient(90deg,var(--neon),var(--neon-2));
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow: 0 12px 40px rgba(31,182,255,0.18);
+  }
+  .confirm-btn[disabled] { opacity:0.64; cursor:not-allowed; }
+
+  .secondary-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor:pointer;
+    font-weight:700;
+  }
+
+  .meta {
+    margin-top:8px; color: rgba(255,255,255,0.8); font-size:13px;
+  }
+
+  /* success card */
+  .success {
+    text-align:center; padding:18px; border-radius:12px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color: white;
+  }
+  .success h3 { margin:8px 0 4px; font-size:20px; }
+  .success p { margin:0; color: rgba(255,255,255,0.9); }
+
+  /* responsive */
+  @media (max-width:880px){
+    .modal-body { flex-direction: column; }
+    .left { order:2; }
+    .right { order:1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bill-container">
+  <div class="top-row">
+    <div class="pill">Secure & Trusted</div>
+    <div class="pill">Encrypted</div>
+    <div class="pill">Instant Confirmation</div>
+  </div>
+
+  <h2>Booking Summary</h2>
+
+  <div class="section-title">Client Information</div>
+  <div class="info-box" id="clientInfo">Loading...</div>
+
+  <div class="section-title">Selected Services</div>
+  <div class="service-box" id="serviceList">No services selected.</div>
+
+  <div class="summary-footer">
+    <div style="font-size:14px;color:var(--muted);">Need help? <b style="color:var(--neon)">call +91 98765 43210</b></div>
+    <div class="total-amount">TOTAL: ₹ <span id="grandTotal">0</span></div>
+  </div>
+
+  <div style="margin-top:18px;">
+    <button class="pay-btn" id="openPaymentBtn" title="Proceed to secure payment">
+      <span class="dot"></span> PROCEED TO PAY
+    </button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+ <div class="modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="payTitle"
+     aria-label="Payment dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="payTitle">Secure Payment</div>
+        <div class="modal-sub">Choose a payment method — safe & encrypted</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="secondary-btn" id="downloadInvoiceBtn">Download Invoice</button>
+        <button class="close-btn" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="left">
+      <div class="method-item active"
+     data-method="upi"
+     role="tab"
+     aria-selected="true"
+     tabindex="0">
+          <div class="method-item active" data-method="upi" tabindex="0">
+            <div class="label">💳 UPI (QR / ID)</div>
+          </div>
+          <div class="method-item" data-method="card" tabindex="0">
+            <div class="label">💼 Debit/Credit Card</div>
+          </div>
+          <div class="method-item" data-method="bank" tabindex="0">
+            <div class="label">🏦 Net Banking</div>
+          </div>
+          <div class="method-item" data-method="cash" tabindex="0">
+            <div class="label">💰 Pay at Venue</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <!-- UPI content -->
+        <div class="method-content" id="method-upi">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:180px;">
+              <label>Scan UPI QR</label>
+              <img src="qr.png" alt="UPI QR" class="qr-img" onerror="this.style.display='none'">
+              <div class="meta" style="text-align:center; margin-top:6px;">Or pay using UPI ID</div>
+              <div class="meta" style="text-align:center; margin-top:6px; font-weight:800; color:var(--neon);">yourupi@bank</div>
+            </div>
+
+            <div style="flex:1;min-width:200px;">
+              <label>Amount</label>
+              <div class="input" id="upiAmount" style="font-size:18px; font-weight:800; color:var(--neon);">₹ <span id="upiAmountValue">0</span></div>
+
+              <div class="pay-action">
+                <button class="confirm-btn" id="confirmUpiBtn">I Paid — Confirm</button>
+                <button class="secondary-btn" id="copyUpiBtn">Copy UPI ID</button>
+              </div>
+
+              <div class="meta">After confirming, you'll receive booking confirmation instantly.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD content -->
+        <div class="method-content" id="method-card" style="display:none;">
+          <label>Card Number</label>
+          <input class="input" id="cardNumber" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19">
+
+          <label>Name on Card</label>
+          <input class="input" id="cardName" placeholder="Full name as on card">
+
+          <div class="small-row">
+            <div>
+              <label>Expiry (MM/YY)</label>
+              <input class="input" id="cardExp" placeholder="MM/YY" maxlength="5">
+            </div>
+            <div>
+              <label>CVV</label>
+              <input class="input" id="cardCvv" placeholder="123" maxlength="4" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="pay-action">
+            <button class="confirm-btn" id="confirmCardBtn">Pay ₹ <span id="cardPayValue">0</span></button>
+            <button class="secondary-btn" id="saveCardBtn">Save Card (optional)</button>
+          </div>
+
+          <div class="meta">We don't store full card details — this is a demo UI.</div>
+        </div>
+
+        <!-- BANK content -->
+        <div class="method-content" id="method-bank" style="display:none;">
+          <label>Select Bank</label>
+          <select class="input" id="bankSelect">
+            <option value="">Choose bank</option>
+            <option>State Bank of India</option>
+            <option>HDFC Bank</option>
+            <option>ICICI Bank</option>
+            <option>Axis Bank</option>
+            <option>Kotak Mahindra Bank</option>
+          </select>
+
+          <label>Amount</label>
+          <div class="input" id="bankAmount">₹ <span id="bankAmountValue">0</span></div>
+
+          <div class="pay-action">
+            <button class="confirm-btn" id="confirmBankBtn">Proceed to Bank</button>
+            <button class="secondary-btn" id="cancelBankBtn">Cancel</button>
+          </div>
+
+          <div class="meta">You'll be redirected to your bank for authentication (demo).</div>
+        </div>
+
+        <!-- CASH content -->
+        <div class="method-content" id="method-cash" style="display:none;">
+          <div class="success">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" style="display:block;margin:0 auto 8px;">
+              <path d="M20 6L9 17l-5-5" stroke="#7EF08A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Pay at Venue</h3>
+            <p>Confirm booking now and pay at the event.</p>
+            <div style="margin-top:12px;" class="pay-action">
+              <button class="confirm-btn" id="confirmCashBtn">Confirm Booking</button>
+              <button class="secondary-btn" id="cancelCashBtn">Back</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* ----- Utilities & Initialization ----- */
+const modalBackdrop = document.getElementById('modalBackdrop');
+const openPaymentBtn = document.getElementById('openPaymentBtn');
+const closeModalBtn = document.getElementById('closeModalBtn');
+const methodItems = Array.from(document.querySelectorAll('.method-item'));
+const methodContents = {
+  upi: document.getElementById('method-upi'),
+  card: document.getElementById('method-card'),
+  bank: document.getElementById('method-bank'),
+  cash: document.getElementById('method-cash')
+};
+
+function openModal(){
+  modalBackdrop.style.display = 'flex';
+  modalBackdrop.setAttribute('aria-hidden','false');
+  // focus first method
+  methodItems[0].focus();
+}
+function closeModal(){
+  modalBackdrop.style.display = 'none';
+  modalBackdrop.setAttribute('aria-hidden','true');
+}
+
+/* open / close */
+openPaymentBtn.addEventListener('click', () => {
+  // ensure there is amount > 0
+  const total = Number(localStorage.getItem('totalAmount') || 0);
+  if(total <= 0){
+    alert('No services selected — please add services before paying.');
+    return;
+  }
+  updateAmounts(); // refresh shown amounts
+  openModal();
+});
+closeModalBtn.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e) => {
+  if(e.target === modalBackdrop) closeModal(); // click outside to close
+});
+
+/* Download invoice (simple text invoice) */
+document.getElementById('downloadInvoiceBtn').addEventListener('click', () => {
+  const name = localStorage.getItem('clientName') || 'Client';
+  const total = localStorage.getItem('totalAmount') || '0';
+  const eventName = localStorage.getItem('eventName') || '';
+  const date = new Date().toLocaleString();
+  const invoice = `Invoice\nName: ${name}\nEvent: ${eventName}\nTotal: ₹ ${total}\nDate: ${date}\n\nThank you for booking!`;
+  const blob = new Blob([invoice], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `invoice_${Date.now()}.txt`; a.click();
+  URL.revokeObjectURL(url);
+});
+
+/* Method switching logic */
+methodItems.forEach(item => {
+  item.addEventListener('click', () => selectMethod(item.dataset.method));
+  item.addEventListener('keydown', (e) => { if(e.key === 'Enter' || e.key === ' ') selectMethod(item.dataset.method); });
+});
+
+function selectMethod(name){
+  // highlight active
+  methodItems.forEach(i => i.classList.toggle('active', i.dataset.method === name));
+  // show content
+  Object.keys(methodContents).forEach(k => {
+    methodContents[k].style.display = (k === name) ? 'block' : 'none';
+  });
+}
+
+/* ----- Load booking & services from localStorage ----- */
+function renderBookingSummary(){
+  const clientInfoEl = document.getElementById('clientInfo');
+  const servicesEl = document.getElementById('serviceList');
+  const grandTotalEl = document.getElementById('grandTotal');
+
+  const clientName = localStorage.getItem('clientName') || '';
+  const phone = localStorage.getItem('phone') || '';
+  const email = localStorage.getItem('email') || '';
+  const eventDate = localStorage.getItem('eventDate') || '';
+  const eventVenue = localStorage.getItem('eventVenue') || '';
+  const eventName = localStorage.getItem('eventName') || '';
+
+  clientInfoEl.innerHTML = `
+    <div class="info-row"><b>Name:</b> ${clientName || '<span style="color:#9aa6b2;">Not provided</span>'}</div>
+    <div class="info-row"><b>Phone:</b> ${phone || '<span style="color:#9aa6b2;">-</span>'}</div>
+    <div class="info-row"><b>Email:</b> ${email || '<span style="color:#9aa6b2;">-</span>'}</div>
+    <div class="info-row"><b>Event Date:</b> ${eventDate || '<span style="color:#9aa6b2;">-</span>'}</div>
+    <div class="info-row"><b>Venue:</b> ${eventVenue || '<span style="color:#9aa6b2;">-</span>'}</div>
+    <div class="info-row"><b>Event:</b> ${eventName || '<span style="color:#9aa6b2;">-</span>'}</div>
+  `;
+
+  const services = JSON.parse(localStorage.getItem('selectedServices') || '[]');
+  if(services.length === 0){
+    servicesEl.innerHTML = '<div style="color:#6b7280; font-style:italic;">No services selected.</div>';
+  } else {
+    servicesEl.innerHTML = services.map(s => `<div class="service-row">${s.name} — ₹${s.price}</div>`).join('');
+  }
+
+  const total = Number(localStorage.getItem('totalAmount') || 0);
+  grandTotalEl.innerText = total.toLocaleString('en-IN');
+}
+
+/* Update amounts inside modal */
+function updateAmounts(){
+  const total = Number(localStorage.getItem('totalAmount') || 0);
+  document.getElementById('upiAmountValue').innerText = total.toLocaleString('en-IN');
+  document.getElementById('cardPayValue').innerText = total.toLocaleString('en-IN');
+  document.getElementById('bankAmountValue').innerText = total.toLocaleString('en-IN');
+}
+
+/* ----- Payment actions (simulated) ----- */
+
+/* UPI copy & confirm */
+document.getElementById('copyUpiBtn').addEventListener('click', () => {
+  const id = 'yourupi@bank';
+  navigator.clipboard?.writeText(id).then(() => {
+    alert('UPI ID copied to clipboard: ' + id);
+  }).catch(()=>{ alert('Copy not supported on this browser. UPI ID: ' + id); });
+});
+
+document.getElementById('confirmUpiBtn').addEventListener('click', () => {
+  // In real app you'd verify payment via server/webhook. Here we simulate confirmation.
+  showSuccess('UPI payment confirmed. Booking successful!');
+});
+
+/* CARD: basic validation and simulate payment */
+document.getElementById('confirmCardBtn').addEventListener('click', () => {
+  const num = document.getElementById('cardNumber').value.replace(/\s+/g,'');
+  const name = document.getElementById('cardName').value.trim();
+  const exp = document.getElementById('cardExp').value.trim();
+  const cvv = document.getElementById('cardCvv').value.trim();
+
+  if(num.length < 12 || !/^\d+$/.test(num)){
+    alert('Please enter a valid card number.');
+    return;
+  }
+  if(name.length < 2){
+    alert('Please enter name on card.');
+    return;
+  }
+  if(!/^\d{2}\/\d{2}$/.test(exp)){
+    alert('Expiry should be in MM/YY format.');
+    return;
+  }
+  if(cvv.length < 3 || !/^\d+$/.test(cvv)){
+    alert('Please enter a valid CVV.');
+    return;
+  }
+
+  // simulate charging...
+  showSuccess('Card payment successful. Booking confirmed!');
+});
+
+/* BANK */
+document.getElementById('confirmBankBtn').addEventListener('click', () => {
+  const bank = document.getElementById('bankSelect').value;
+  if(!bank){
+    alert('Please select a bank to continue.');
+    return;
+  }
+  // simulate redirect and success
+  showSuccess(`Redirected to ${bank}. Payment successful (simulated).`);
+});
+
+/* CASH at venue */
+document.getElementById('confirmCashBtn').addEventListener('click', () => {
+  showSuccess('Booking confirmed. Please pay at venue.');
+});
+
+/* Cancel buttons */
+document.getElementById('cancelBankBtn').addEventListener('click', () => selectMethod('upi'));
+document.getElementById('cancelCashBtn').addEventListener('click', () => selectMethod('upi'));
+
+/* success UI: shows a confirmation and clears or marks booking as confirmed */
+function showSuccess(message){
+  // replace modal body with success
+  const right = document.querySelector('.modal .right');
+  right.innerHTML = `
+    <div class="success" style="padding:20px;">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" style="display:block;margin:0 auto;">
+        <circle cx="12" cy="12" r="11" stroke="#7EF08A" stroke-width="1.8"></circle>
+        <path d="M7 12.5l2.8 2.8L17 8.1" stroke="#7EF08A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <h3 style="color:white;margin-top:12px;">Payment Successful</h3>
+      <p style="color:rgba(255,255,255,0.9);margin:8px 0 14px;">${message}</p>
+      <div style="display:flex;gap:8px;align-items:center;">
+  <button class="secondary-btn" onclick="downloadReceipt()">Download Invoice</button>
+  <button class="close-btn" id="closeModalBtn">Close</button>
+</div>
+    </div>
+  `;
+  // optionally clear cart or mark as booked
+  // localStorage.removeItem('selectedServices'); localStorage.removeItem('totalAmount');
+
+  // wire buttons
+  document.getElementById('doneBtn').addEventListener('click', () => {
+    closeModal();
+    // optionally navigate to confirmation page or show toast
+    alert('Thank you! Booking confirmed. A confirmation message was sent (demo).');
+  });
+  document.getElementById('invoiceBtn').addEventListener('click', () => {
+    document.getElementById('downloadInvoiceBtn').click();
+  });
+}
+
+/* initial selection */
+selectMethod('upi');
+
+/* Render booking data on load */
+renderBookingSummary();
+updateAmounts();
+
+/* small helper: format card number input groups */
+const cardNumberInput = document.getElementById('cardNumber');
+if(cardNumberInput){
+  cardNumberInput.addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g,'').substring(0,16);
+    v = v.match(/.{1,4}/g)?.join(' ') || v;
+    e.target.value = v;
+  });
+  // expiry formatting MM/YY
+  const expInput = document.getElementById('cardExp');
+  expInput?.addEventListener('input', (e) => {
+    let v = e.target.value.replace(/\D/g,'').substring(0,4);
+    if(v.length >= 3) v = v.substring(0,2) + '/' + v.substring(2,4);
+    e.target.value = v;
+  });
+}
+
+/* accessibility: ESC to close */
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && modalBackdrop.style.display === 'flex') closeModal();
+});
+
+async function downloadReceipt() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    // Business Info – replace with your real details
+    let businessName = "Your Business Name";
+    let businessPhone = "+91 XXXXX XXXXX";
+    let businessEmail = "business@example.com";
+
+    // Fetch stored booking data
+    let name = localStorage.getItem('clientName');
+    let phone = localStorage.getItem('phone');
+    let email = localStorage.getItem('email');
+    let eventDate = localStorage.getItem('eventDate');
+    let venue = localStorage.getItem('eventVenue');
+    let eventName = localStorage.getItem('eventName');
+    let total = localStorage.getItem('totalAmount');
+
+    let services = JSON.parse(localStorage.getItem('selectedServices')) || [];
+
+    // PDF Header
+    doc.setFontSize(18);
+    doc.text(businessName, 20, 20);
+
+    doc.setFontSize(12);
+    doc.text("Phone: " + businessPhone, 20, 28);
+    doc.text("Email: " + businessEmail, 20, 34);
+
+    doc.line(20, 38, 190, 38);
+
+    // Customer Info
+    doc.setFontSize(14);
+    doc.text("Booking Receipt", 20, 50);
+
+    doc.setFontSize(12);
+    doc.text("Customer Name: " + name, 20, 60);
+    doc.text("Phone: " + phone, 20, 68);
+    doc.text("Email: " + email, 20, 76);
+    doc.text("Event: " + eventName, 20, 84);
+    doc.text("Event Date: " + eventDate, 20, 92);
+    doc.text("Venue: " + venue, 20, 100);
+
+    doc.line(20, 105, 190, 105);
+
+    // Services List
+    doc.setFontSize(14);
+    doc.text("Selected Services", 20, 118);
+
+    let y = 130;
+    doc.setFontSize(12);
+
+    services.forEach((s, index) => {
+        doc.text(`${index + 1}. ${s.name} — ₹${s.price}`, 20, y);
+        y += 10;
+    });
+
+    doc.line(20, y + 4, 190, y + 4);
+
+    // Total
+    doc.setFontSize(16);
+    doc.text("Grand Total: ₹" + total, 20, y + 20);
+
+    // Footer
+    doc.setFontSize(10);
+    doc.text("Thank you for choosing us!", 20, y + 40);
+
+    // Download PDF
+    doc.save(`Booking_Receipt_${name}.pdf`);
+}
+</script>
+
+</body>
+</html>

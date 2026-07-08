@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Silver Conference Meeting Package</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+body{
+    font-family:Poppins,sans-serif;
+    background:linear-gradient(135deg,#eceff1,#ffffff);
+    margin:0;
+    padding:30px
+}
+h1{
+    text-align:center;
+    font-size:38px;
+    color:#455a64;
+    margin-bottom:30px
+}
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center
+}
+.card{
+    width:300px;
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    text-align:center;
+    overflow:hidden
+}
+.card img{
+    width:300px;
+    height:200px;
+    object-fit:cover
+}
+.card h3{
+    margin:12px 0 5px
+}
+.price{
+    color:#2e7d32;
+    font-weight:600
+}
+button{
+    background:#78909c;
+    border:none;
+    padding:10px 20px;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+    margin-bottom:15px
+}
+.back-btn{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:#444;
+    color:#fff;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:6px
+}
+.total-box{
+    text-align:center;
+    font-size:20px;
+    margin-top:30px;
+    font-weight:600;
+}
+.proceed-btn{
+    background:#2e7d32;
+    padding:12px 25px;
+    margin-top:15px
+}
+</style>
+</head>
+<body>
+
+<a class="back-btn" href="packages.html">⬅ Back</a>
+<h1>🥈 Silver Conference Meeting Package</h1>
+
+<div class="container">
+
+<div class="card">
+<img src="photos/v1.jpg">
+<h3>Venue & Seating Setup</h3>
+<div class="price">₹12,000</div>
+<button onclick="toggleSelect('Venue & Seating Setup',12000,this)">Select</button>
+</div>
+
+<div class="card">
+<img src="photos/v2.jpg">
+<h3>Audio Visual Setup</h3>
+<div class="price">₹9,000</div>
+<button onclick="toggleSelect('Audio Visual Setup',9000,this)">Select</button>
+</div>
+
+<div class="card">
+<img src="photos/v3.jpg">
+<h3>Stage & Branding</h3>
+<div class="price">₹7,000</div>
+<button onclick="toggleSelect('Stage & Branding',7000,this)">Select</button>
+</div>
+
+<div class="card">
+<img src="photos/v4.jpg">
+<h3>Catering Services</h3>
+<div class="price">₹400 / plate</div>
+<button onclick="toggleSelect('Catering Services',400,this)">Select</button>
+</div>
+
+<div class="card">
+<img src="photos/v5.jpg">
+<h3>Event Coordination</h3>
+<div class="price">₹6,000</div>
+<button onclick="toggleSelect('Event Coordination',6000,this)">Select</button>
+</div>
+
+</div>
+
+<div class="total-box">
+Total Amount: ₹<span id="total">0</span>
+<br>
+<button class="proceed-btn" onclick="proceedToForm()">Proceed</button>
+</div>
+
+<script>
+let selectedServices=[],totalAmount=0;
+
+function toggleSelect(name,price,btn){
+if(btn.classList.contains("selected")){
+btn.classList.remove("selected");
+btn.innerText="Select";
+btn.style.background="#78909c";
+selectedServices=selectedServices.filter(s=>s.name!==name);
+totalAmount-=price;
+}else{
+btn.classList.add("selected");
+btn.innerText="Selected";
+btn.style.background="green";
+selectedServices.push({name:name,price:price});
+totalAmount+=price;
+}
+document.getElementById("total").innerText=totalAmount;
+}
+
+function proceedToForm(){
+ localStorage.setItem("selectedServices", JSON.stringify(selectedServices));
+    localStorage.setItem("totalAmount", totalAmount);
+
+    // IMPORTANT FIX
+    localStorage.setItem("selectedEventType", "Corporate Meeting");
+
+    window.location.href = "client.html";
+}
+</script>
+
+</body>
+</html>
